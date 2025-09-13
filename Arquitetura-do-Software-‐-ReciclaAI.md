@@ -114,10 +114,58 @@ A definição final será registrada na documentação assim que consolidada pel
 # Diagrama de Implantação
 
 # Definição Tecnológica
-O projeto do ReciclaAI será implementado com as seguintes tecnologias:
+
+Nesta seção são descritas as tecnologias escolhidas para o desenvolvimento do **ReciclaAI**, bem como a justificativa de sua adoção frente aos requisitos funcionais e não funcionais do sistema.
 
 | Camada                | Tecnologia | Linguagem / Modelo de Dados       |
 |-----------------------|------------|-----------------------------------|
 | **Frontend (Cliente)**| React      | TypeScript                        |
 | **Backend (API)**     | FastAPI    | Python                            |
 | **Banco de Dados**    | MongoDB    | NoSQL (orientado a documentos)    |
+
+---
+
+## Cliente — React + TypeScript
+
+A camada de apresentação será construída com **React**, utilizando **TypeScript** para tipagem estática.  
+
+- O **React** foi escolhido pelo seu ecossistema maduro, com grande número de bibliotecas que facilitam a implementação de recursos essenciais ao ReciclaAI, como **mapas com pontos de coleta atualizados em tempo real** e **componentes visuais reutilizáveis** (cards, rankings, gráficos, filtros).  
+- A possibilidade de **reutilização de componentes** em diferentes páginas traz consistência e acelera o desenvolvimento de telas que compartilham elementos similares (listas, formulários, cards de resíduos e recompensas).  
+- Além disso, o uso de **React** abre caminho para uma **futura expansão com React Native**, reaproveitando conhecimentos e parte da lógica do front-end caso se decida lançar um aplicativo mobile nativo.  
+- O **TypeScript** adiciona tipagem estática ao JavaScript, reduzindo erros e tornando mais seguro o desenvolvimento de uma aplicação que atende diferentes perfis (produtores, coletores e receptores).
+
+**Resumo**: React + TypeScript foram escolhidos pela **produtividade, reuso, maturidade do ecossistema e possibilidade de evolução futura**.
+
+---
+
+## Backend (API) — FastAPI + Python
+
+O backend será implementado em **FastAPI**, framework moderno para construção de APIs em **Python**.  
+
+- O **FastAPI** permite criar **APIs RESTful** de forma simples, com validação automática de dados (via Pydantic) e **documentação de rotas gerada automaticamente (Swagger UI)**, facilitando o contrato entre front-end e back-end.  
+- Outro ponto relevante é o **suporte nativo a WebSockets**, essencial para duas funcionalidades centrais do ReciclaAI: o **chat em tempo real** entre usuários e a **atualização dinâmica de pontos de coleta no mapa**.  
+- O **Python** foi escolhido por ser a linguagem de maior familiaridade da equipe, além de possuir uma comunidade ativa e diversas bibliotecas úteis para integrações necessárias (autenticação, envio de e-mails, geração de relatórios em PDF/XLSX, geolocalização, etc.).
+
+**Resumo**: FastAPI + Python oferecem **simplicidade, robustez e produtividade**, atendendo tanto as necessidades de APIs RESTful quanto de comunicação em tempo real.
+
+---
+
+## Banco de Dados — MongoDB (NoSQL)
+
+O **MongoDB** foi adotado como banco de dados pela sua flexibilidade e boa integração com a arquitetura definida.  
+
+- Sua estrutura orientada a documentos (**JSON-like**) se integra naturalmente ao modelo de comunicação da API (REST/JSON), simplificando o desenvolvimento.  
+- O MongoDB possui suporte nativo a **consultas geoespaciais**, recurso fundamental para o ReciclaAI exibir e filtrar **pontos de coleta por proximidade**.  
+- A equipe já possui **experiência prévia com bancos NoSQL**, o que reduz a curva de aprendizado e acelera as entregas.  
+- Sua **escalabilidade horizontal** e esquema flexível permitem evoluir o modelo de dados à medida que novas funcionalidades são incorporadas, sem grandes custos de migração.
+
+**Resumo**: o MongoDB foi escolhido pela **integração natural com JSON, suporte a geolocalização, escalabilidade e pela experiência da equipe com NoSQL**.
+
+---
+
+## Conclusão
+
+A combinação escolhida (React + TypeScript, FastAPI + Python e MongoDB) garante:  
+- **Produtividade no desenvolvimento inicial**, aproveitando tecnologias que a equipe domina.  
+- **Atendimento direto aos requisitos do sistema**, como chat em tempo real, mapa com pontos de coleta, gamificação e relatórios exportáveis.  
+- **Base sólida para evolução futura**, tanto em termos de funcionalidades quanto de escalabilidade.  
