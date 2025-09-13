@@ -114,3 +114,10 @@ A definição final será registrada na documentação assim que consolidada pel
 # Diagrama de Implantação
 
 # Definição Tecnológica
+O projeto do ReciclaAI será implementado com as seguintes tecnologias:
+
+| Camada                | Tecnologia | Linguagem / Modelo de Dados       |
+|-----------------------|------------|-----------------------------------|
+| **Frontend (Cliente)**| React      | TypeScript                        |
+| **Backend (API)**     | FastAPI    | Python                            |
+| **Banco de Dados**    | MongoDB    | NoSQL (orientado a documentos)    |
