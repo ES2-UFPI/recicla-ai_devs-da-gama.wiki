@@ -113,6 +113,42 @@ A definição final será registrada na documentação assim que consolidada pel
 
 # Diagrama de Implantação
 
+```mermaid
+graph LR
+    %% Bloco 1: O cliente que acessa a aplicação
+    subgraph user_device [Dispositivo do Usuário]
+        browser["Navegador Web <br> Executa o App React"]
+    end
+
+    %% Bloco 2: Plataforma que serve o Frontend
+    subgraph fe_platform [Plataforma de Frontend]
+        react_app["</> Arquivos Estáticos <br> Build do React"]
+    end
+
+    %% Bloco 3: Plataforma que executa o Backend
+    subgraph be_platform [Plataforma de Backend]
+        api_container["Container API (FastAPI)"]
+    end
+
+    %% Bloco 4: Plataforma de Banco de Dados (DBaaS)
+    subgraph db_platform [Banco de Dados]
+        db_cluster["MongoDB Atlas"]
+    end
+
+    %% Bloco 5: Serviços externos que a API consome
+    subgraph third_party [Serviços de Terceiros]
+        maps_api["API de Mapas"]
+        notifications_api["API de Notificações"]
+    end
+
+    %% Conexões e fluxo de comunicação
+    browser <-- "1. Carrega o site via CDN <br> (HTTPS)" --> react_app
+    browser -- "2. Faz requisições à API <br> (HTTPS/REST)" --> api_container
+    api_container -- "3. Conexão Segura <br> (TLS)" --> db_cluster
+    api_container -- "4. Requisições <br> (HTTPS)" --> maps_api
+    api_container -- "4. Requisições <br> (HTTPS)" --> notifications_api
+```
+
 # Definição Tecnológica
 
 Nesta seção são descritas as tecnologias escolhidas para o desenvolvimento do **ReciclaAI**, bem como a justificativa de sua adoção frente aos requisitos funcionais e não funcionais do sistema.
