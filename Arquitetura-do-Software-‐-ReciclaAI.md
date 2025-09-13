@@ -113,6 +113,31 @@ A definição final será registrada na documentação assim que consolidada pel
 
 # Diagrama de Implantação
 
+O diagrama de implantação mostra como cada componente do sistema ReciclaAI é mapeado fisicamente e como eles se comunicam, garantindo requisitos funcionais e não funcionais.
+
+## Descrição textual
+
+1. **Frontend (App React)**  
+   - Build estático do React hospedado em uma plataforma como **Vercel**, entregue via **CDN**.  
+   - Executado no navegador do usuário, renderizando a interface e fazendo requisições HTTPS ao backend.
+
+2. **Backend (API FastAPI)**  
+   - Containerizado com **Docker**, hospedado em serviços como **Render** ou equivalentes.  
+   - Recebe requisições do frontend, processa lógica de negócio e interage com banco de dados e APIs externas.
+
+3. **Banco de Dados (MongoDB Atlas)**  
+   - Banco NoSQL orientado a documentos.  
+   - Armazena usuários, resíduos, coletas, recompensas e histórico.  
+   - O backend se conecta de forma segura (TLS/SSL).
+
+4. **Serviços de Terceiros**  
+   - **API de Mapas**: para exibir pontos de coleta.  
+   - **API de Notificações**: para alertas e push notifications.
+
+> Nota: o backend será containerizado para facilitar deploy; frontend e MongoDB não precisam necessariamente estar em container para produção.
+
+## Diagrama Mermaid
+
 ```mermaid
 graph LR
     %% Bloco 1: O cliente que acessa a aplicação
