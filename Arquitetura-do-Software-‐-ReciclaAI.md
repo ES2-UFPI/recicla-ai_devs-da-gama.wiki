@@ -79,8 +79,10 @@ O ReciclaAI é dividido em módulos principais, cada um encapsulando responsabil
 - **Módulo de Usuários**: cadastro, autenticação e gerenciamento de perfis (produtores, coletores, receptores).  
 - **Módulo de Resíduos**: registro, categorização e acompanhamento dos resíduos recicláveis.  
 - **Módulo de Logística**: intermediação entre coletores e receptores, incluindo agendamento de coletas.  
-- **Módulo de Recompensas**: atribuição e controle de pontos/recompensas aos usuários.  
+- **Módulo de Recompensas e Gamificação**: atribuição e controle de pontos/recompensas aos usuários.  
+- **Módulo de Comunicação e Notificações**: chat em tempo real, notificações de coleta e denúncias.
 - **Módulo de Relatórios e Métricas**: geração de indicadores socioambientais e dashboards.  
+
 
 > Nem todos os módulos estarão disponíveis para todos os usuários. O acesso será controlado de acordo com o perfil (ex.: coletores não terão acesso ao módulo de recompensas de gestão, receptores não terão acesso ao gerenciamento de logística).
 
