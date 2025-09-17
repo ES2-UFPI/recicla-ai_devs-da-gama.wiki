@@ -111,7 +111,123 @@ Ainda estamos avaliando o conjunto de bibliotecas e serviços de terceiros que s
 A definição final será registrada na documentação assim que consolidada pela equipe.
 
 # Detalhamento dos Módulos
-* Autenticação e Autorização
+
+O detalhamento dos módulos trás descrição e definição das funcionalidade providas por cada módulo.
+
+## Módulo de Usuários
+
+Esse módulo é responsável pelo cadastro, autenticação e gerenciamento de perfis (produtores, coletores, receptores).
+
+### Diagrama de Classe 
+
+```mermaid
+classDiagram
+    direction LR
+
+    %% DTOs
+    class UserCreateDTO {
+        +name: str
+        +email: str [0..1]
+        +phone: str [0..1]
+        +password: str
+        +role: "producer|collector|receiver"
+    }
+
+    class UserResponseDTO {
+        +id: str
+        +name: str
+        +role: str
+    }
+
+    class LoginDTO {
+        +email_or_phone: str
+        +password: str
+    }
+
+    class TokenDTO {
+        +access_token: str
+        +refresh_token: str
+        +expires_in: int
+    }
+
+    %% Entidade de domínio
+    class User {
+        +id: str
+        +name: str
+        +email: str
+        +phone: str
+        +password_hash: str
+        +role: str
+        +profile: dict
+    }
+
+    %% Builders
+    class UserBuilder {
+        -dto: UserCreateDTO
+        +normalize_common()
+        +build() User
+    }
+
+    class ProducerBuilder {
+        +address: str
+        +is_business: Optional [bool]
+        +cnpj: Optional [str]
+        +build() User
+    }
+
+    class CollectorBuilder {
+        +license_plate: Optional [str]
+        +accepted_material: Optional [list [str] ]
+        +build() User
+    }
+
+    class ReceiverBuilder {
+        +address: str
+        +accepted_material: Optional [list [str] ]
+        +build() User
+    }
+
+    class UserFactory {
+        +get_builder(dto: UserCreateDTO) UserBuilder
+    }
+
+    %% Repositório e serviços
+    class UserRepository {
+        +insert(user: User) User
+        +exists(email/phone): bool
+        +find_by_credentials(email_or_phone, password): User
+    }
+
+    class UserService {
+        +create_user(dto: UserCreateDTO) User
+        +get_user(id: str) User
+    }
+
+    class AuthService {
+        +login(dto: LoginDTO) TokenDTO
+        +validate_token(token: str) User
+    }
+
+    %% Relações
+    UserService --> UserFactory : usa
+    UserFactory --> UserBuilder : retorna
+    UserBuilder <|-- ProducerBuilder
+    UserBuilder <|-- CollectorBuilder
+    UserBuilder <|-- ReceiverBuilder
+    UserService --> UserRepository : persiste
+    AuthService --> UserRepository : consulta
+    UserService --> UserCreateDTO : recebe
+    UserService --> UserResponseDTO : retorna
+    AuthService --> LoginDTO : recebe
+    AuthService --> TokenDTO : retorna
+    UserRepository --> User
+    UserBuilder --> User
+```
+
+### Funcionalidade: Cadastro
+
+### Funcionalidade: Login/Autenticação
+
 
 # Diagrama de Implantação
 
