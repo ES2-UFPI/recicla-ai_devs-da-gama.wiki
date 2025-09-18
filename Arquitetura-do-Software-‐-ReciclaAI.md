@@ -228,6 +228,126 @@ classDiagram
 
 ### Funcionalidade: Login/Autenticação
 
+## Módulo de Logística
+
+O **Módulo de Logística** organiza e intermedeia o processo de coleta entre **Produtores** (quem cadastra os resíduos), **Coletores** (quem recolhem os resíduos) e **Receptores** (quem recebem os resíduos).
+
+Principais responsabilidades:
+- **Agendamento de coleta** pelo Produtor, vinculado a resíduos cadastrados.
+- **Escolha de coleta** pelo Coletor, que visualiza pontos disponíveis e aceita a coleta.
+- **Execução e rastreamento da coleta**, com mudança de estados (Pendente → Em Andamento → Concluída) modelada pelo padrão **State**.
+- **Histórico de coletas**, consultável por Produtores e Coletores.
+- **Notificações em tempo real**, aplicando o padrão **Observer** (via um serviço externo de notificações).
+
+Interações externas importantes:
+- **Módulo de Usuários** (referência a produtor/coletor/receptor).
+- **Módulo de Resíduos** (referência aos resíduos envolvidos).
+- **Serviço externo de notificações** (API para push/e-mail/alertas).
+
+---
+
+### Funcionalidades 
+- Agendamento de Coleta (Produtor).
+- Escolhimento/Reserva de Coleta (Coletor).
+- Início / Finalização da Coleta (Coletor) e registro do rastreamento.
+- Histórico de Coletas (Produtor e Coletor).
+- Notificações em eventos relevantes (novo agendamento, coleta aceita, coleta concluída).
+
+---
+
+### Diagrama de Classe
+
+```mermaid
+---
+config:
+  layout: elk
+---
+classDiagram
+    direction LR
+    class Agendamento {
+        +id: string
+        +dataHora: datetime
+        +status: string
+        +criar()
+        +cancelar()
+    }
+    class Coleta {
+        +id: string
+        +dataHora: datetime
+        +local: string
+        +status: string
+        +iniciar()
+        +finalizar()
+        +cancelar()
+        +notificarMudanca()
+    }
+    class EstadoColeta {
+        <<interface>>
+        +iniciar(coleta)
+        +finalizar(coleta)
+        +cancelar(coleta)
+    }
+    class Pendente
+    class EmAndamento
+    class Concluida
+    class Residuo {
+        +id: string
+    }
+    class User {
+        +id: string
+        +role: string  // producer | collector | receiver
+    }
+    class NotificationService {
+        +enviarNotificacao(destinatarioId, mensagem)
+    }
+    Agendamento --> User : criadoPor (role=producer)
+    Agendamento --> Residuo : refere-se a
+    Agendamento "1" --> "0..1" Coleta : gera
+    Coleta --> User : executadaPor (role=collector)
+    Coleta --> User : entreguePara (role=receiver)
+    Coleta --> Residuo : contém
+    Coleta --> EstadoColeta : estado atual
+    EstadoColeta <|-- Pendente
+    EstadoColeta <|-- EmAndamento
+    EstadoColeta <|-- Concluida
+    Coleta ..> NotificationService : notifica
+
+```
+
+O diagrama apresenta os elementos principais do módulo e suas interações:
+
+- **Agendamento** representa a intenção inicial de coleta, criada por um *usuário com papel de Produtor*.  
+  Ele referencia o **Residuo** a ser coletado e pode gerar uma **Coleta** quando um *Coletor* a aceita.  
+
+- **Coleta** encapsula o processo em execução. Ela é associada:  
+  - a um **Coletor**, responsável por executá-la;  
+  - a um **Receptor**, que recebe os resíduos;  
+  - e a um ou mais **Resíduos** incluídos no processo.  
+
+- O ciclo de vida da coleta é controlado por diferentes estados (`Pendente`, `EmAndamento`, `Concluida`), que implementam a interface **EstadoColeta**.  
+  Essa modelagem aplica o **padrão State**, permitindo que cada estado defina comportamentos específicos para iniciar, finalizar ou cancelar uma coleta.  
+
+- Sempre que ocorre uma mudança de status, a **Coleta** aciona o **NotificationService**, que é responsável por enviar mensagens aos usuários envolvidos.  
+  Essa comunicação representa o uso do **padrão Observer**, adaptado para a arquitetura do sistema, em que o serviço de notificações desempenha o papel de observador/dispatcher.  
+
+---
+
+### Funcionalidade: Agendar Coleta (Produtor)
+
+
+***
+
+
+### Funcionalidade: Fluxo de Execução da Coleta (Coletor)
+
+---
+
+Em resumo, o módulo organiza a logística de coletas com separação clara de responsabilidades:  
+- *Agendamento* como ponto de partida,  
+- *Coleta* como processo em execução,  
+- *EstadoColeta* garantindo consistência no ciclo de vida,  
+- *NotificationService* garantindo que todos os usuários envolvidos sejam informados de forma reativa.
+
 
 # Diagrama de Implantação
 
