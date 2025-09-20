@@ -230,32 +230,17 @@ classDiagram
 
 ## Módulo de Logística
 
-O **Módulo de Logística** organiza e intermedeia o processo de coleta entre **Produtores** (quem cadastra os resíduos), **Coletores** (quem recolhem os resíduos) e **Receptores** (quem recebem os resíduos).
+O **Módulo de Logística** é responsável por gerenciar todo o processo de coleta de resíduos, desde o agendamento inicial pelo Produtor até a entrega final ao Receptor. Atua como intermediário entre os diferentes atores do sistema, coordenando a comunicação e o fluxo de trabalho.
 
-Principais responsabilidades:
-- **Agendamento de coleta** pelo Produtor, vinculado a resíduos cadastrados.
-- **Escolha de coleta** pelo Coletor, que visualiza pontos disponíveis e aceita a coleta.
-- **Execução e rastreamento da coleta**, com mudança de estados (Pendente → Em Andamento → Concluída) modelada pelo padrão **State**.
-- **Histórico de coletas**, consultável por Produtores e Coletores.
-- **Notificações em tempo real**, aplicando o padrão **Observer** (via um serviço externo de notificações).
+### Funcionalidades Principais
 
-Interações externas importantes:
-- **Módulo de Usuários** (referência a produtor/coletor/receptor).
-- **Módulo de Resíduos** (referência aos resíduos envolvidos).
-- **Serviço externo de notificações** (API para push/e-mail/alertas).
+1. **Agendamento de Coleta**: Produtores definem disponibilidades flexíveis para coleta
+2. **Aceitação de Coleta**: Coletores escolhem e reservam coletas disponíveis
+3. **Execução da Coleta**: Controle do ciclo de vida com estados bem definidos *(State Pattern)*
+4. **Sistema de Notificações**: Comunicação em tempo real entre os atores *(Observer Pattern adaptado)*
+5. **Histórico de Coletas**: Rastreamento das operações logísticas realizadas
 
----
-
-### Funcionalidades 
-- Agendamento de Coleta (Produtor).
-- Escolhimento/Reserva de Coleta (Coletor).
-- Início / Finalização da Coleta (Coletor) e registro do rastreamento.
-- Histórico de Coletas (Produtor e Coletor).
-- Notificações em eventos relevantes (novo agendamento, coleta aceita, coleta concluída).
-
----
-
-### Diagrama de Classe
+### Diagrama de Classes
 
 ```mermaid
 ---
@@ -264,71 +249,163 @@ config:
 ---
 classDiagram
     direction LR
+    
     class Agendamento {
         +id: string
-        +dataHora: datetime
-        +status: string
-        +criar()
-        +cancelar()
-    }
-    class Coleta {
-        +id: string
-        +dataHora: datetime
+        +produtor_id: string
+        +residuos_ids: string[]
+        +disponibilidade: DisponibilidadeColeta[]
         +local: string
         +status: string
+        +observacoes: string
+        +criar()
+        +cancelar()
+        +marcarComoAceito()
+        +verificarDisponibilidade(dataHora: datetime): boolean
+    }
+    
+    class DisponibilidadeColeta {
+        +diasSemana: string[]
+        +horarioInicio: time
+        +horarioFim: time
+        +dataLimite: date
+        +ativo: boolean
+    }
+    
+    class Coleta {
+        +id: string
+        +agendamento_id: string
+        +coletor_id: string
+        +receptor_id: string
+        +residuos_ids: string[]
+        +dataHoraInicio: datetime
+        +dataHoraFim: datetime
+        +local: string
+        +observacoes: string
         +iniciar()
         +finalizar()
         +cancelar()
-        +notificarMudanca()
+        +notificarMudancaEstado()
     }
+    
     class EstadoColeta {
-        <<interface>>
-        +iniciar(coleta)
-        +finalizar(coleta)
-        +cancelar(coleta)
+        <<abstract>>
+        +iniciar(coleta: Coleta): boolean
+        +finalizar(coleta: Coleta): boolean
+        +cancelar(coleta: Coleta): boolean
+        +getStatusName(): string
     }
-    class Pendente
-    class EmAndamento
-    class Concluida
-    class Residuo {
-        +id: string
+    
+    class Pendente {
+        +iniciar(coleta: Coleta): boolean
+        +getStatusName(): string
     }
-    class User {
-        +id: string
-        +role: string  // producer | collector | receiver
+    
+    class EmAndamento {
+        +finalizar(coleta: Coleta): boolean
+        +cancelar(coleta: Coleta): boolean
+        +getStatusName(): string
     }
+    
+    class Concluida {
+        +getStatusName(): string
+    }
+    
+    class Cancelada {
+        +getStatusName(): string
+    }
+    
     class NotificationService {
-        +enviarNotificacao(destinatarioId, mensagem)
+        +enviarNotificacao(destinatarioId: string, mensagem: string, tipo: string): boolean
     }
-    Agendamento --> User : criadoPor (role=producer)
-    Agendamento --> Residuo : refere-se a
+    
+    %% Classes externas (outros módulos)
+    class User {
+        <<external>>
+        +id: string
+        +role: string
+    }
+    
+    class Residuo {
+        <<external>>
+        +id: string
+        +tipo: string
+    }
+    
+    %% Relacionamentos
     Agendamento "1" --> "0..1" Coleta : gera
-    Coleta --> User : executadaPor (role=collector)
-    Coleta --> User : entreguePara (role=receiver)
-    Coleta --> Residuo : contém
-    Coleta --> EstadoColeta : estado atual
+    Agendamento "1" --> "1..*" DisponibilidadeColeta : possui
+    Agendamento "1" --> "1" User : criadoPor(producer)
+    Agendamento "1" --> "1..*" Residuo : inclui
+    
+    Coleta "1" --> "1" User : executadaPor(collector)
+    Coleta "1" --> "1" User : entreguePara(receiver)
+    Coleta "1" --> "1..*" Residuo : transporta
+    Coleta "1" --> "1" EstadoColeta : estado
+    
     EstadoColeta <|-- Pendente
     EstadoColeta <|-- EmAndamento
     EstadoColeta <|-- Concluida
-    Coleta ..> NotificationService : notifica
-
+    EstadoColeta <|-- Cancelada
+    
+    Coleta ..> NotificationService : usa
+    Agendamento ..> NotificationService : usa
 ```
 
-O diagrama apresenta os elementos principais do módulo e suas interações:
+### Explicação do Diagrama
 
-- **Agendamento** representa a intenção inicial de coleta, criada por um *usuário com papel de Produtor*.  
-  Ele referencia o **Residuo** a ser coletado e pode gerar uma **Coleta** quando um *Coletor* a aceita.  
+#### **Classes Principais**
 
-- **Coleta** encapsula o processo em execução. Ela é associada:  
-  - a um **Coletor**, responsável por executá-la;  
-  - a um **Receptor**, que recebe os resíduos;  
-  - e a um ou mais **Resíduos** incluídos no processo.  
+**Agendamento**
+- Representa a intenção inicial de coleta criada pelo Produtor
+- Utiliza estrutura NoSQL flexível com array de `DisponibilidadeColeta` para horários complexos
+- Status simples (string) pois tem poucas transições lineares
+- Método `verificarDisponibilidade()` valida se uma data/hora está dentro das janelas definidas
 
-- O ciclo de vida da coleta é controlado por diferentes estados (`Pendente`, `EmAndamento`, `Concluida`), que implementam a interface **EstadoColeta**.  
-  Essa modelagem aplica o **padrão State**, permitindo que cada estado defina comportamentos específicos para iniciar, finalizar ou cancelar uma coleta.  
+**DisponibilidadeColeta**
+- Objeto embarcado (NoSQL) que define janelas temporais flexíveis
+- Permite cenários como "segunda, quarta e sexta das 08:00 às 12:00"
+- Atributo `ativo` permite desativação temporária sem perda de dados
 
-- Sempre que ocorre uma mudança de status, a **Coleta** aciona o **NotificationService**, que é responsável por enviar mensagens aos usuários envolvidos.  
-  Essa comunicação representa o uso do **padrão Observer**, adaptado para a arquitetura do sistema, em que o serviço de notificações desempenha o papel de observador/dispatcher.  
+**Coleta**
+- Encapsula o processo logístico de execução da coleta
+- **Aplica o padrão State** através do relacionamento com `EstadoColeta` para gerenciar o ciclo de vida complexo (Pendente → Em Andamento → Concluída/Cancelada)
+- Métodos públicos (`iniciar()`, `finalizar()`, `cancelar()`) são a **API pública** que delega para o estado atual, eliminando condicionais complexas
+- Cada estado encapsula suas próprias regras de transição, facilitando manutenção e adição de novos estados
+- Responsável apenas pela logística, não pelo tracking pós-entrega dos resíduos
+
+**EstadoColeta (Classe Abstrata)**
+- **Implementação do State Pattern**: Define a interface comum para todos os estados concretos
+- Cada método retorna boolean indicando sucesso/falha da transição
+- **Estados específicos**: Cada estado concreto implementa apenas os métodos que fazem sentido para aquele contexto:
+  - **Pendente**: Permite apenas `iniciar()`, transicionando para `EmAndamento`
+  - **EmAndamento**: Permite `finalizar()` (→ `Concluida`) ou `cancelar()` (→ `Cancelada`)  
+  - **Concluida/Cancelada**: Estados finais, apenas `getStatusName()`
+- Garante consistência nas mudanças de estado e facilita extensibilidade
+
+**NotificationService**
+- **Implementa Observer Pattern adaptado**: Atua como observador/dispatcher centralizado para desacoplar notificações da lógica de negócio
+- Método genérico `enviarNotificacao()` com parâmetro `tipo` oferece flexibilidade para diferentes templates
+- Permite múltiplos canais (email, push, SMS) sem modificar as classes de domínio
+- `Coleta` e `Agendamento` conhecem apenas a interface do serviço, mantendo baixo acoplamento
+- Notificações enviadas automaticamente em eventos críticos (criação, aceite, conclusão)
+
+#### **Classes Externas**
+
+**User e Residuo**
+- Marcadas com estereótipo `<<external>>` indicando pertencerem a outros módulos
+- Atributos mínimos para contexto (`id`, `role`, `tipo`)
+- Relacionamentos explícitos mostram cardinalidades e responsabilidades
+- Comunicação via IDs para baixo acoplamento
+
+#### **Relacionamentos e Decisões de Design**
+
+- **Agendamento → Coleta (0..1)**: Um agendamento pode não gerar coleta se não for aceito
+- **Composição com DisponibilidadeColeta**: Objetos embarcados aproveitam flexibilidade NoSQL
+- **Referências por ID**: Evita dependências circulares entre módulos
+- **Cardinalidade 1..***: Reflete realidade de múltiplos resíduos por operação
+
+Este design equilibra flexibilidade, baixo acoplamento e clareza conceitual, utilizando padrões consolidados para resolver problemas específicos do domínio logístico. 
 
 ---
 
