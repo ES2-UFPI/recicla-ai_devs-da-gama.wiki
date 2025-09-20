@@ -236,7 +236,7 @@ O **Módulo de Resíduos** gerencia o cadastro, categorização e rastreabilidad
 
 1. **Criação de Resíduos:** Realizada por usuários com papel de Produtor.
 2. **Categorização:** Definir o tipo do resíduo (plástico, vidro, papel, metal etc.), incluindo atributos como preço/kg e descrição.
-3. **Persistência e rastreabilidade:** cada resíduo é armazenado, pode ser vinculado a agendamentos e mantém histórico de alterações.
+3. **Persistência e rastreabilidade:** Cada resíduo tem seu histórico de eventos, que registra todas as etapas até a entrega.
 4. **Cálculo de valor estimado:** Realizado com base na categoria e quantidade.
 
 ### Interações Externas
@@ -276,9 +276,18 @@ classDiagram
     class HistoricoResiduo {
         +id: string
         +residuoId: string
-        +acao: string
+        +acao: AcaoResiduo
         +dataHora: datetime
         +usuarioId: string
+        +detalhes: json
+    }
+
+    class AcaoResiduo {
+        <<enumeration>>
+        CRIADO
+        AGENDADO
+        COLETADO
+        ENTREGUE
     }
 
     class Usuario {
@@ -288,8 +297,8 @@ classDiagram
         +role: string
     }
 
-    %% Tipos de resíduos
-    class Plástico {
+    %% Tipos concretos de categorias
+    class Plastico {
         +precoPorKg: float
     }
 
@@ -309,16 +318,17 @@ classDiagram
         +precoPorKg: float
     }
 
-    CategoriaResiduo <|-- Plástico
+    CategoriaResiduo <|-- Plastico
     CategoriaResiduo <|-- Vidro
     CategoriaResiduo <|-- Papel
     CategoriaResiduo <|-- Metal
     CategoriaResiduo <|-- Eletronico
 
     Residuo --> CategoriaResiduo : classificadoComo
-    Residuo --> HistoricoResiduo : gera
+    Residuo --> HistoricoResiduo : geraEventos
     Residuo --> Usuario : criadoPor
     HistoricoResiduo --> Usuario : realizadoPor
+    HistoricoResiduo --> AcaoResiduo : tipo
 ```
 
 ### Classes Principais
@@ -334,7 +344,10 @@ classDiagram
 
 **HistoricoResiduo**
 - Garante rastreabilidade.
-- Cada mudança (criação, edição, categorização) é registrada automaticamente.
+- Registra todos os eventos do ciclo de vida de um resíduo, funcionando como uma linha do tempo completa.
+- Cada ação relevante gera um registro (`CRIADO`, `AGENDADO`, `COLETADO`, `ENTREGUE`).
+- O campo usuarioId referencia quem realizou a ação (Produtor, Coletor ou Receptor).
+- O campo detalhes (em formato JSON) armazena dados adicionais, como ID da receptora, endereço ou observações.
 - Aqui aplicamos o padrão Observer: sempre que ocorre uma alteração no resíduo, uma entrada é criada no histórico.
 
 ## Módulo de Logística
