@@ -406,12 +406,50 @@ classDiagram
 ---
 
 ### Funcionalidade: Agendar Coleta (Produtor)
+- Objetivo: permitir que o Produtor agende a coleta de seus resíduos informando local e janelas de disponibilidade.
+- Fluxo:
+  1) Produtor seleciona os resíduos que deseja descartar
+  2) Define o local de coleta e as disponibilidades de data/horário
+  3) Confirma os dados
+  4) Sistema cria o Agendamento (status = pendente)
+  5) Resíduos ficam visíveis no mapa para coletores nas janelas informadas
 
-
-***
-
+Diagrama (Atividade):
+```mermaid
+flowchart TD
+A["Selecionar resíduos"] --> B["Definir local e disponibilidades"]
+B --> C["Revisar e confirmar"]
+C --> D["Criar Agendamento - status pendente"]
+D --> E["Exibir resíduos no mapa para Coletores durante a disponibilidade"]
+E --> F["Fim"]
+```
 
 ### Funcionalidade: Fluxo de Execução da Coleta (Coletor)
+
+- Pré-condições: Coletor autenticado; coletas disponíveis no mapa.
+- Fluxo (texto, simples):
+  1) Coletor abre o mapa e visualiza coletas disponíveis
+  2) Seleciona um ponto e consulta detalhes
+  3) Aceita a coleta no app
+  4) Sistema atualiza o status para em_andamento e notifica o produtor da aceitação
+  5) O sistema retorna o endereço de coleta e o Coletor se desloca até o local por conta própria, fora do app
+  6) No local, confere os resíduos
+  7) Se estiver tudo certo, conclui a coleta; caso contrário, cancela informando motivo
+- Pós-condições: Status atualizado para concluida ou cancelada; notificação somente na aceitação para o produtor; receptor não é notificado.
+- Diagrama: Atividade
+
+```mermaid
+flowchart TD
+A["Abrir mapa e ver coletas disponíveis"] --> B["Ver detalhes do ponto"]
+B --> C["Aceitar coleta no app"]
+C --> D["Atualizar status para em_andamento e notificar produtor"]
+D --> E["Deslocar-se até o local - fora do app"]
+E --> F{"Resíduos conferem com o anunciado?"}
+F -- "Sim" --> G["Concluir coleta - status concluida"]
+F -- "Não" --> H["Cancelar coleta - informar motivo"]
+G --> I["Fim"]
+H --> I["Fim"]
+```
 
 ---
 
