@@ -114,6 +114,7 @@ A definição final será registrada na documentação assim que consolidada pel
 
 O detalhamento dos módulos trás descrição e definição das funcionalidade providas por cada módulo.
 
+---
 ## Módulo de Usuários
 
 Esse módulo é responsável pelo cadastro, autenticação e gerenciamento de perfis (produtores, coletores, receptores).
@@ -228,6 +229,7 @@ classDiagram
 
 ### Funcionalidade: Login/Autenticação
 
+---
 ## Módulo de Resíduo
 
 O **Módulo de Resíduos** gerencia o cadastro, categorização e rastreabilidade dos resíduos recicláveis na plataforma. Ele é o ponto inicial do ciclo, pois cria as entidades que depois serão consumidas pelo Módulo de Logística e pelos módulos de Recompensas e Relatórios.
@@ -350,6 +352,60 @@ classDiagram
 - O campo detalhes (em formato JSON) armazena dados adicionais, como ID da receptora, endereço ou observações.
 - Aqui aplicamos o padrão Observer: sempre que ocorre uma alteração no resíduo, uma entrada é criada no histórico.
 
+### Funcionalidade: Criar Resíduo (Produtor)
+- **Objetivo:** permitir que o Produtor cadastre um resíduo no sistema, vinculando-o a uma categoria e deixando-o disponível para futuros agendamentos.
+
+- **Fluxo**:
+  1) Produtor acessa a opção “Cadastrar Resíduo” no app.
+  2) Preenche informações básicas: quantidade, foto (opcional) e categoria.
+  3) O sistema valida os dados.
+  4) O sistema utiliza o Factory Method da categoria para criar o objeto Residuo.
+  5) O sistema salva o Residuo no banco de dados.
+  6) O sistema registra no HistoricoResiduo a ação CRIADO, vinculando ao Produtor.
+  7) Resíduo fica disponível no perfil do Produtor e poderá ser associado a agendamentos.
+
+#### Diagrama de Atividade
+```mermaid
+flowchart TD
+A["Início - Produtor seleciona 'Cadastrar Resíduo'"] --> B["Preencher informações: quantidade, foto, categoria"]
+B --> C["Validar dados"]
+C -->|Dados inválidos| D["Exibir mensagem de erro e solicitar correção"]
+C -->|Dados válidos| E["Categoria cria Resíduo (Factory Method)"]
+E --> F["Salvar Residuo no banco"]
+F --> G["Registrar evento 'CRIADO' em HistoricoResiduo"]
+G --> H["Resíduo disponível no perfil do Produtor"]
+H --> I["Fim"]
+```
+
+### Funcionalidade: Registrar Entrega (Coletor → Receptor)
+- **Objetivo**: registrar a etapa final do ciclo do resíduo, quando o Coletor entrega os resíduos coletados a uma Receptora.
+
+- **Fluxo**: 
+  1) Coletor acessa sua lista de resíduos em andamento.
+  2) Seleciona um resíduo que deseja entregar.
+  3) O app mostra uma lista de Receptoras disponíveis, filtradas por tipo de resíduo aceito.
+  4) Coletor seleciona a receptora desejada (endereço ou link para rota externa).
+  5) Ao chegar, Coletor confirma a entrega no app.
+  6) O sistema valida a ação (resíduo realmente em andamento).
+  7) O sistema registra no `HistoricoResiduo` a ação `ENTREGUE`, com dados da receptora (em detalhes).
+  8) O sistema atualiza status interno do resíduo para entregue (para fins de relatório e recompensas).
+
+#### Diagrama de Atividade
+```mermaid
+flowchart TD
+A["Início - Coletor acessa resíduos em andamento"] --> B["Selecionar resíduo para entrega"]
+B --> C["Listar receptoras compatíveis"]
+C --> D["Selecionar receptora"]
+D --> E["Deslocamento até a receptora (fora do app)"]
+E --> F["Confirmar entrega no app"]
+F --> G["Validar resíduo e receptora"]
+G -->|Inválido| H["Exibir erro - ação não permitida"]
+G -->|Válido| I["Registrar evento 'ENTREGUE' em HistoricoResiduo (detalhes: receptora, local, data/hora)"]
+I --> J["Atualizar status interno do resíduo para entregue"]
+J --> K["Fim"]
+```
+
+---
 ## Módulo de Logística
 
 O **Módulo de Logística** é responsável por gerenciar todo o processo de coleta de resíduos, desde o agendamento inicial pelo Produtor até a entrega final ao Receptor. Atua como intermediário entre os diferentes atores do sistema, coordenando a comunicação e o fluxo de trabalho.
@@ -529,14 +585,14 @@ classDiagram
 
 ### Funcionalidade: Agendar Coleta (Produtor)
 - Objetivo: permitir que o Produtor agende a coleta de seus resíduos informando local e janelas de disponibilidade.
-- Fluxo:
+- **Fluxo**:
   1) Produtor seleciona os resíduos que deseja descartar
   2) Define o local de coleta e as disponibilidades de data/horário
   3) Confirma os dados
   4) Sistema cria o Agendamento (status = pendente)
   5) Resíduos ficam visíveis no mapa para coletores nas janelas informadas
 
-Diagrama (Atividade):
+#### Diagrama de Atividade:
 ```mermaid
 flowchart TD
 A["Selecionar resíduos"] --> B["Definir local e disponibilidades"]
@@ -548,8 +604,8 @@ E --> F["Fim"]
 
 ### Funcionalidade: Fluxo de Execução da Coleta (Coletor)
 
-- Pré-condições: Coletor autenticado; coletas disponíveis no mapa.
-- Fluxo (texto, simples):
+- **Pré-condições**: Coletor autenticado; coletas disponíveis no mapa.
+- **Fluxo**:
   1) Coletor abre o mapa e visualiza coletas disponíveis
   2) Seleciona um ponto e consulta detalhes
   3) Aceita a coleta no app
@@ -558,7 +614,8 @@ E --> F["Fim"]
   6) No local, confere os resíduos
   7) Se estiver tudo certo, conclui a coleta; caso contrário, cancela informando motivo
 - Pós-condições: Status atualizado para concluida ou cancelada; notificação somente na aceitação para o produtor; receptor não é notificado.
-- Diagrama: Atividade
+
+#### Diagrama de Atividade
 
 ```mermaid
 flowchart TD
@@ -581,6 +638,15 @@ Em resumo, o módulo organiza a logística de coletas com separação clara de r
 - *EstadoColeta* garantindo consistência no ciclo de vida,  
 - *NotificationService* garantindo que todos os usuários envolvidos sejam informados de forma reativa.
 
+---
+## Módulo de Recompensas e Gamificação
+
+
+---
+## Módulo de Comunicação e Notificações
+
+
+---
 
 # Diagrama de Implantação
 
