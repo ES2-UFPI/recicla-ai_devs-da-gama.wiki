@@ -228,6 +228,115 @@ classDiagram
 
 ### Funcionalidade: Login/Autenticação
 
+## Módulo de Resíduo
+
+O **Módulo de Resíduos** gerencia o cadastro, categorização e rastreabilidade dos resíduos recicláveis na plataforma. Ele é o ponto inicial do ciclo, pois cria as entidades que depois serão consumidas pelo Módulo de Logística e pelos módulos de Recompensas e Relatórios.
+
+### Funcionalidades Principais
+
+1. **Criação de Resíduos:** Realizada por usuários com papel de Produtor.
+2. **Categorização:** Definir o tipo do resíduo (plástico, vidro, papel, metal etc.), incluindo atributos como preço/kg e descrição.
+3. **Persistência e rastreabilidade:** cada resíduo é armazenado, pode ser vinculado a agendamentos e mantém histórico de alterações.
+4. **Cálculo de valor estimado:** Realizado com base na categoria e quantidade.
+
+### Interações Externas
+- **Módulo de Usuários:** identifica o Produtor que cadastrou o resíduo.
+- **Módulo de Logística:** consome os resíduos criados para criar agendamentos e coletas.
+- **Módulo de Recompensas:** usa resíduos coletados para gerar pontos.
+- **Módulo de Relatórios:** consolida os resíduos cadastrados em indicadores socioambientais.
+
+### Diagrama de Classes
+
+```mermaid
+---
+config:
+  layout: elk
+---
+classDiagram
+    direction LR
+
+    class Residuo {
+        +id: string
+        +quantidade: float
+        +dataCadastro: datetime
+        +foto: string
+        +categoriaId: string
+        +produtorId: string
+        +calcularValorEstimado(): float
+    }
+
+    class CategoriaResiduo {
+        +id: string
+        +nome: string
+        +descricao: string
+        +precoPorKg: float
+        +criarResiduo(qtd: float, foto: string, produtorId: string): Residuo
+    }
+
+    class HistoricoResiduo {
+        +id: string
+        +residuoId: string
+        +acao: string
+        +dataHora: datetime
+        +usuarioId: string
+    }
+
+    class Usuario {
+        <<external>>
+        +id: string
+        +nome: string
+        +role: string
+    }
+
+    %% Tipos de resíduos
+    class Plástico {
+        +precoPorKg: float
+    }
+
+    class Vidro {
+        +precoPorKg: float
+    }
+
+    class Papel {
+        +precoPorKg: float
+    }
+
+    class Metal {
+        +precoPorKg: float
+    }
+
+    class Eletronico {
+        +precoPorKg: float
+    }
+
+    CategoriaResiduo <|-- Plástico
+    CategoriaResiduo <|-- Vidro
+    CategoriaResiduo <|-- Papel
+    CategoriaResiduo <|-- Metal
+    CategoriaResiduo <|-- Eletronico
+
+    Residuo --> CategoriaResiduo : classificadoComo
+    Residuo --> HistoricoResiduo : gera
+    Residuo --> Usuario : criadoPor
+    HistoricoResiduo --> Usuario : realizadoPor
+```
+
+### Classes Principais
+
+**Resíduo**
+- Contém dados como quantidade, foto, categoria e o produtorId.
+- Método `calcularValorEstimado()` usa o preço da categoria × quantidade.
+
+**CategoriaResiduo**
+- Define o tipo de resíduo e seu preço/kg.
+- Implementa o padrão Factory Method: o método `criarResiduo()` centraliza a criação de resíduos vinculados a uma categoria específica.
+- É especializada em subclasses concretas como Plástico, Vidro, Papel, Metal, Eletrônico.
+
+**HistoricoResiduo**
+- Garante rastreabilidade.
+- Cada mudança (criação, edição, categorização) é registrada automaticamente.
+- Aqui aplicamos o padrão Observer: sempre que ocorre uma alteração no resíduo, uma entrada é criada no histórico.
+
 ## Módulo de Logística
 
 O **Módulo de Logística** é responsável por gerenciar todo o processo de coleta de resíduos, desde o agendamento inicial pelo Produtor até a entrega final ao Receptor. Atua como intermediário entre os diferentes atores do sistema, coordenando a comunicação e o fluxo de trabalho.
