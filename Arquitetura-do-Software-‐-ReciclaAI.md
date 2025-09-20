@@ -641,6 +641,185 @@ Em resumo, o módulo organiza a logística de coletas com separação clara de r
 ---
 ## Módulo de Recompensas e Gamificação
 
+O Módulo de Recompensas e Gamificação é responsável por gerenciar o sistema de pontuação, converter coletas em recompensas tangíveis e classificar os usuários (produtores) em sistemas de ranking para incentivar a reciclagem.
+
+## Funcionalidades Principais
+
+- **Sistema de Pontuação**: Conversão de volume de material reciclável em pontos.
+- **Catálogo de Recompensas**: Menu de prêmios e benefícios para resgate com pontos.
+- **Ranking e Leaderboards**: Classificações competitivas em diferentes níveis.
+- **Conquistas e Medalhas**: Emblemas virtuais por atingir marcos específicos.
+- **Sistema de Níveis**: Progressão com benefícios conforme a acumulação de pontos.
+
+## Interações Externas
+
+- **Coleta e Descarte**: Consome os dados de coleta para calcular e atribuir pontos.
+- **Perfil do Produtor**: Atualiza e exibe progresso, conquistas e ranking do usuário.
+- **Catálogo**: Disponibiliza itens para resgate, gerenciando a troca por pontos.
+- **Notificações**: Solicita o envio de alertas sobre conquistas, níveis e recompensas.
+
+---
+
+## Diagrama de Classes
+
+```mermaid
+classDiagram
+    class Usuario {
+        +String id
+        +String nome
+        +String cidadeId
+        +String estadoId
+        +String paisId
+        +int pontos
+        +adicionarPontos(int quantidade)
+    }
+
+    class Coleta {
+        +String id
+        +String usuarioId
+        +String residuoId
+        +double quantidade
+        +Date data
+        +int pontosCalculados
+        +calcularPontos()
+    }
+
+    class Residuo {
+        +String id
+        +String tipo
+        +String categoria
+        +double taxaConversaoPontos
+    }
+
+    class Ranking {
+        +String localId
+        +String tipo
+        +Map~String, int~ pontuacoes
+        +atualizarRanking(String usuarioId, int pontos)
+        +obterPosicao(String usuarioId)
+    }
+
+    class Recompensa {
+        +String id
+        +String titulo
+        +String descricao
+        +int custoPontos
+        +boolean disponivel
+        +resgatar(Usuario usuario)
+    }
+
+    class Local {
+        +String id
+        +String nome
+        +String tipo
+    }
+
+    Usuario "1" -- "*" Coleta : realiza
+    Usuario "1" -- "*" Recompensa : resgata
+    Coleta "1" -- "1" Residuo : contém
+    Ranking "1" -- "1" Local : referencia
+    Usuario "1" -- "3" Local : pertence (cidade, estado, país)
+    
+    Ranking --> Usuario : atualiza
+    Recompensa --> Usuario : debita pontos
+    Coleta --> Residuo : usa taxa para cálculo
+```
+
+- **Usuario → Coleta**: Um usuário pode realizar múltiplas coletas
+- **Usuario → Recompensa**: Um usuário pode resgatar múltiplas recompensas
+- **Coleta → Residuo**: Cada coleta está associada a um tipo de resíduo específico
+- **Ranking → Local**: Cada ranking está associado a um local (cidade, estado ou país)
+- **Usuario → Local**: O usuário pertence a uma cidade, estado e país específicos
+- **Coleta**: Calcula pontos automaticamente com base no resíduo e quantidade
+- **Ranking**: Mantém pontuações agregadas por localidade
+- **Recompensa**: Gerencia o resgate e dedução de pontos do usuário
+
+---
+
+## Classes Principais:
+
+### Usuário:
+- Armazena os dados do produtor, incluindo sua localização (cidadeId, estadoId, paisId) e pontuação total.
+- Método adicionarPontos(int quantidade) credita pontos ao total do usuário e aciona a atualização dos rankings.
+
+### Coleta
+- Registra cada transação de entrega de recicláveis, associando um usuário, um resíduo e uma quantidade.
+- Método calcularPontos() calcula os pontos da coleta com base na quantidade × taxaConversaoPontos do resíduo.
+
+### Recompensa
+- Representa um item ou benefício disponível para resgate no catálogo.
+- Método resgatar(Usuario usuario) verifica se a recompensa está disponível e se o usuário tem pontos suficientes, então debita os pontos e finaliza o resgate.
+
+---
+
+## Funcionalidade: Registrar Coleta e Atribuir Pontos (Sistema)
+
+**Objetivo**: Calcular e creditar pontos ao usuário automaticamente quando uma coleta for confirmada, atualizando seus rankings.
+
+**Fluxo**:
+
+1. O sistema detecta que uma coleta foi confirmada (status alterado para "RECOLHIDO").
+2. O sistema recupera os dados da coleta: residuoId e quantidade.
+3. O sistema consulta a taxaConversaoPontos do resíduo na tabela Residuo.
+4. O sistema calcula os pontos: pontos = quantidade * taxaConversaoPontos.
+5. O sistema chama usuario.adicionarPontos(pontos)
+6. O sistema atualiza todos os rankings (cidadeId, estadoId, paisId) do usuário com os novos pontos.
+7. O sistema verifica e desbloqueia conquistas associadas a marcos de pontos ou volume.
+
+#### Diagrama de Atividade
+
+```mermaid
+flowchart TD
+    A[Início: Coleta Confirmada] --> B[Recuperar dados da coleta:<br>residuoId, quantidade]
+    B --> C[Consultar taxaConversaoPontos<br>do Resíduo]
+    C --> D[Calcular pontos:<br>pontos = quantidade * taxa]
+    D --> E[Chamar usuario.adicionarPontos<br>pontos]
+    E --> F[Atualizar rankings:<br>cidade, estado, país]
+    F --> G[Verificar conquistas<br>e marcos atingidos]
+    G --> H{Foi atingido<br>algum marco?}
+    H -- Não --> I[Fim do processo]
+    H -- Sim --> J[Atribuir medalha<br>ao usuário]
+    J --> K[Enviar notificação<br>de conquista]
+    K --> I
+```
+
+---
+
+## Funcionalidade: Resgatar Recompensa (Produtor)
+
+**Objetivo**: Permitir que o produtor troque seus pontos por uma recompensa disponível no catálogo.
+
+**Fluxo**:
+
+1. O produtor navega até o "Catálogo de Recompensas" no app.
+2. Seleciona uma recompensa disponível e clica em "Resgatar".
+3. O sistema verifica se recompensa.disponivel == true e se usuario.pontos >= recompensa.custoPontos.
+4. O sistema chama recompensa.resgatar(usuario), que debita os pontos do usuário.
+5. O sistema marca a recompensa como "RESGATADA" e gera um código único ou voucher.
+6. O sistema envia uma notificação de confirmação com os detalhes do resgate.
+7. A recompensa é adicionada ao histórico de resgates do usuário.
+
+#### Diagrama de Atividade
+
+```mermaid
+flowchart TD
+    A[Início: Usuário solicita<br>resgate de recompensa] --> B[Verificar se recompensa<br>está disponível]
+    B --> C{Recompensa<br>disponível?}
+    C -- Não --> D[Exibir mensagem:<br>Recompensa indisponível]
+    C -- Sim --> E[Verificar se usuário tem<br>pontos suficientes]
+    E --> F{Pontos<br>suficientes?}
+    F -- Não --> G[Exibir mensagem:<br>Pontos insuficientes]
+    F -- Sim --> H[Debitar pontos<br>do usuário]
+    H --> I[Marcar recompensa<br>como resgatada]
+    I --> J[Gerar código<br>único voucher]
+    J --> K[Registrar no histórico<br>de resgates]
+    K --> L[Enviar notificação<br>de confirmação]
+    L --> M[Exibir mensagem<br>de sucesso]
+    M --> N[Fim do processo]
+    
+    D --> N
+    G --> N
+```
 
 ---
 ## Módulo de Comunicação e Notificações
