@@ -237,7 +237,7 @@ O **Módulo de Logística** é responsável por gerenciar todo o processo de col
 1. **Agendamento de Coleta**: Produtores definem disponibilidades flexíveis para coleta
 2. **Aceitação de Coleta**: Coletores escolhem e reservam coletas disponíveis
 3. **Execução da Coleta**: Controle do ciclo de vida com estados bem definidos *(State Pattern)*
-4. **Sistema de Notificações**: Comunicação em tempo real entre os atores *(Observer Pattern adaptado)*
+4. **Sistema de Notificações**: Comunicação em tempo real entre os atores
 5. **Histórico de Coletas**: Rastreamento das operações logísticas realizadas
 
 ### Diagrama de Classes
@@ -352,9 +352,7 @@ classDiagram
     Agendamento ..> NotificationService : usa
 ```
 
-### Explicação do Diagrama
-
-#### **Classes Principais**
+### **Classes Principais**
 
 **Agendamento**
 - Representa a intenção inicial de coleta criada pelo Produtor
@@ -384,13 +382,13 @@ classDiagram
 - Garante consistência nas mudanças de estado e facilita extensibilidade
 
 **NotificationService**
-- **Implementa Observer Pattern adaptado**: Atua como observador/dispatcher centralizado para desacoplar notificações da lógica de negócio
-- Método genérico `enviarNotificacao()` com parâmetro `tipo` oferece flexibilidade para diferentes templates
-- Permite múltiplos canais (email, push, SMS) sem modificar as classes de domínio
-- `Coleta` e `Agendamento` conhecem apenas a interface do serviço, mantendo baixo acoplamento
-- Notificações enviadas automaticamente em eventos críticos (criação, aceite, conclusão)
+- Serviço centralizado responsável por enviar notificações aos usuários do sistema
+- Método genérico `enviarNotificacao()` com parâmetro `tipo` oferece flexibilidade para diferentes templates de mensagem
+- Desacoplado das classes de domínio através de interface simples, mantendo baixo acoplamento
+- Permite múltiplos canais de comunicação (email, push, SMS) através de configuração
+- Integração direta com `Coleta` e `Agendamento` para notificar eventos importantes (criação, aceite, conclusão)
 
-#### **Classes Externas**
+### **Classes Externas**
 
 **User e Residuo**
 - Marcadas com estereótipo `<<external>>` indicando pertencerem a outros módulos
@@ -398,14 +396,12 @@ classDiagram
 - Relacionamentos explícitos mostram cardinalidades e responsabilidades
 - Comunicação via IDs para baixo acoplamento
 
-#### **Relacionamentos e Decisões de Design**
+### **Relacionamentos e Decisões de Design**
 
 - **Agendamento → Coleta (0..1)**: Um agendamento pode não gerar coleta se não for aceito
 - **Composição com DisponibilidadeColeta**: Objetos embarcados aproveitam flexibilidade NoSQL
 - **Referências por ID**: Evita dependências circulares entre módulos
 - **Cardinalidade 1..***: Reflete realidade de múltiplos resíduos por operação
-
-Este design equilibra flexibilidade, baixo acoplamento e clareza conceitual, utilizando padrões consolidados para resolver problemas específicos do domínio logístico. 
 
 ---
 
