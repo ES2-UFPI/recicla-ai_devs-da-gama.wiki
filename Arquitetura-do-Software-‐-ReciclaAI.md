@@ -121,7 +121,9 @@ Esse módulo é responsável pelo cadastro, autenticação e gerenciamento de pe
 
 ### Diagrama de Classe 
 
-```mermaidclassDiagram
+```mermaid
+
+classDiagram
     direction LR
 
     %% DTOs
