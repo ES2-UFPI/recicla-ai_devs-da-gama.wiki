@@ -6,7 +6,6 @@ A ideia é oferecer um guia inicial, simples e funcional, para que todos os memb
 
 ---
 
-## React
 # 📖 Tutorial de React — ReciclaAI
 
 ## 📌 Contexto
