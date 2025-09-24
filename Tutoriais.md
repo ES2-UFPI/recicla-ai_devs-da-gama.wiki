@@ -6,9 +6,9 @@ A ideia é oferecer um guia inicial, simples e funcional, para que todos os memb
 
 ---
 
-# Tutorial de React — ReciclaAI
+# Tutorial de React - ReciclaAI
 
-## 🛠️ Preparação do Ambiente
+## Preparação do Ambiente
 
 ### 1. Instalar Node.js
 O **Node.js** é necessário para rodar o ambiente de desenvolvimento do React e o gerenciador de pacotes **npm** (ou yarn).  
@@ -925,9 +925,276 @@ Você aprendeu a:
 - Exibir pontos em um Mapa Leaflet.
 - Gerar build de produção.
 
-## FastAPI
+# Tutorial de FastAPI - ReciclaAi
 
-## MongoDB
+## Preparação do Ambiente
 
-## Docker
+### 1. Instalar o Python
+
+É necessário ter o Python 3.10+ instalado.
+
+Verifique no terminal:
+```bash
+python --version
+```
+
+Caso não tenha instalado, vá ao site oficial e instale o python de acordo com seu Sistema Operacional: https://www.python.org/downloads/
+
+### 2. Crie e ative um ambiente virtual
+Um ambiente virtual (`venv`) isola as dependências do seu projeto, evitando conflitos com outros projetos Python na sua máquina.
+
+```bash
+python -m venv raivenv
+source .raivenv/bin/activate   # Linux/Mac
+.\raivenv\Scripts\activate      # Windows
+```
+
+### 3. Instalar FastAPI e Uvicorn
+
+Crie um arquivo chamado `requirements.txt` na raiz do seu projeto com o seguinte conteúdo. Fixar as versões é uma boa prática para garantir que o projeto funcione da mesma forma no futuro.
+
+#### Crie um arquivo requirements.txt contendo:
+```txt
+fastapi==0.115.0
+uvicorn==0.30.6
+```
+
+#### Instale com:
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Instalar/Usar um Cliente de API
+
+Escolha alguma aplicação capaz de chamar as rotas da API para que se possa desenvolver a aplicação sem a necessidade de um front-end.
+
+#### Postman:
+
+Utilize o Postman online:
+https://www.postman.com/
+
+Utilize o Postman Desktop:
+https://www.postman.com/downloads/
+
+#### Usar documentação interativa do FastAPI:
+
+[Documentação Interativa](http://127.0.0.1:8000/docs)
+
+### 5. Rodar o server
+
+Para rodar o server do backend localmente, utilize o terminal para rodar usando o `uvicorn`:
+```bash
+python -m uvicorn {_nome do arquivo .py_}:{_nome da instancia do FastAPI_} --reload
+```
+
+## Primeiro Passo no FastAPI — ReciclaAI
+Agora que já temos o ambiente pronto, vamos iniciar pelos exemplos.
+
+### Exemplo 1: Hello World
+
+#### Tutorial em Vídeo:
+[Primeiros Passos com FastAPI: Hello World (ReciclaAI)](https://youtu.be/lrl9zQ0fsLY)
+
+#### Código utilizado:
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def read_root():
+    return {"message": "Hello, ReciclaAI"}
+```
+
+#### Como funciona?
+
+- Criamos uma instância do FastAPI.
+- Definimos uma rota GET (/) que retorna um dicionário Python.
+- O FastAPI converte automaticamente esse dicionário para JSON.
+- Ao rodar com `uvicorn hello:app --reload`, temos um servidor HTTP pronto.
+
+#### O que você aprende aqui
+- Estrutura mínima de uma API.
+- Como o FastAPI já cuida do retorno em JSON.
+
+Nesse exemplo, roda-se com:
+```bash
+python -m uvicorn hello:app --reload
+```
+
+### Exemplo 2: Routes & CRUD
+
+#### Tutorial em Vídeo:
+[Primeiros Passos com FastAPI: Routes & CRUD (ReciclaAI)](https://youtu.be/pSk8mtR2YaM)
+
+#### Código utilizado:
+```python
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from typing import List
+
+app = FastAPI()
+
+# "Banco de dados" em memória
+fake_db = []
+
+class Residuo(BaseModel):
+    id: int
+    tipo: str
+    quantidade: float
+    produtor: str
+
+@app.get("/residuos/", response_model=List[Residuo])
+def listar_residuos():
+    return fake_db
+
+@app.get("/residuos/{residuo_id}", response_model=Residuo)
+def obter_residuo(residuo_id: int):
+    for item in fake_db:
+        if item.id == residuo_id:
+            return item
+    raise HTTPException(status_code=404, detail="Resíduo não encontrado")
+
+@app.post("/residuos/", response_model=Residuo, status_code=201)
+def criar_residuo(residuo: Residuo):
+    for item in fake_db:
+        if item.id == residuo.id:
+            raise HTTPException(status_code=400, detail="ID já existe")
+    fake_db.append(residuo)
+    return residuo
+
+@app.put("/residuos/{residuo_id}", response_model=Residuo)
+def atualizar_residuo(residuo_id: int, novo: Residuo):
+    for i, item in enumerate(fake_db):
+        if item.id == residuo_id:
+            fake_db[i] = novo
+            return novo
+    raise HTTPException(status_code=404, detail="Resíduo não encontrado")
+
+@app.delete("/residuos/{residuo_id}", status_code=204)
+def deletar_residuo(residuo_id: int):
+    for i, item in enumerate(fake_db):
+        if item.id == residuo_id:
+            fake_db.pop(i)
+            return
+    raise HTTPException(status_code=404, detail="Resíduo não encontrado")
+```
+
+#### Como funciona?
+- Criamos um “banco de dados fake” usando uma lista Python (fake_db).
+- Definimos rotas CRUD:
+   - GET /residuos/ → lista todos.
+   - GET /residuos/{id} → busca um item pelo ID.
+   - POST /residuos/ → insere um novo.
+   - PUT /residuos/{id} → atualiza um existente.
+   - DELETE /residuos/{id} → remove um existente.
+- Usamos Pydantic (Residuo) para validar os dados de entrada.
+- Usamos HTTPException para responder corretamente com 404 (não encontrado) ou 400 (ID duplicado).
+
+#### O que você aprende aqui
+- Estrutura completa de CRUD REST.
+- Como validar dados automaticamente com Pydantic.
+- Como retornar status codes corretos.
+- Que os dados em memória não persistem ao reiniciar → ideal para testes rápidos.
+
+### Exemplo 3: Persistência real com MongoDB (Docker)
+
+#### Tutorial em Vídeo:
+[a](url)
+
+#### Tutorial MongoDB via Docker
+##### 1. Subir o MongoDB via Docker
+```bash
+docker run -d \
+  --name mongo_reciclaai \
+  -p 27017:27017 \
+  -e MONGO_INITDB_ROOT_USERNAME=admin \
+  -e MONGO_INITDB_ROOT_PASSWORD=admin123 \
+  mongo:6.0
+```
+
+Isso cria um MongoDB local na porta 27017, acessível com usuário admin e senha admin123.
+
+##### 2. Dependências
+
+Adicione ao requirements.txt:
+```txt
+motor==3.6.0
+```
+
+Instale novamente:
+```bash
+pip install -r requirements.txt
+```
+
+#### Código utilizado
+```python
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from motor.motor_asyncio import AsyncIOMotorClient
+from typing import List
+from bson import ObjectId
+
+app = FastAPI()
+
+# Conexão com Mongo local (Docker)
+MONGO_URI = "mongodb://admin:admin123@localhost:27017"
+client = AsyncIOMotorClient(MONGO_URI)
+
+db = client["reciclaai_db"]
+residuos_collection = db["residuos"]
+
+def obj_to_dict(obj):
+    obj["_id"] = str(obj["_id"])
+    return obj
+
+class Residuo(BaseModel):
+    tipo: str
+    quantidade: float
+    produtor: str
+
+@app.post("/residuos/", status_code=201)
+async def criar_residuo(residuo: Residuo):
+    result = await residuos_collection.insert_one(residuo.dict())
+    return {"id": str(result.inserted_id), **residuo.dict()}
+
+@app.get("/residuos/", response_model=List[dict])
+async def listar_residuos():
+    residuos = await residuos_collection.find().to_list(100)
+    return [obj_to_dict(r) for r in residuos]
+
+@app.get("/residuos/{residuo_id}")
+async def obter_residuo(residuo_id: str):
+    residuo = await residuos_collection.find_one({"_id": ObjectId(residuo_id)})
+    if residuo:
+        return obj_to_dict(residuo)
+    raise HTTPException(status_code=404, detail="Resíduo não encontrado")
+
+@app.delete("/residuos/{residuo_id}", status_code=204)
+async def deletar_residuo(residuo_id: str):
+    result = await residuos_collection.delete_one({"_id": ObjectId(residuo_id)})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Resíduo não encontrado")
+```
+
+#### Como funciona?
+- Agora usamos o Motor, driver assíncrono do MongoDB para Python.
+- Conectamos ao banco usando a string mongodb://admin:admin123@localhost:27017.
+- Guardamos os resíduos em uma coleção Mongo (residuos).
+- Convertendo o _id do Mongo para string → garantimos que o retorno seja compatível com JSON.
+- As rotas CRUD são praticamente as mesmas do Exemplo 2, mas agora os dados persistem mesmo após reiniciar.
+
+#### O que você aprende aqui
+- Conectar um FastAPI real a um banco de dados.
+- Usar async/await para consultas não bloqueantes.
+- Persistência: os dados agora ficam gravados no banco.
+- Como pequenas mudanças (connection string e funções) já evoluem o projeto para produção.
+
+## Observação
+
+Em um ambiente de produção, o servidor de desenvolvimento (uvicorn com --reload) não é utilizado. Em vez disso, a aplicação FastAPI é comumente "containerizada" (usando Docker, por exemplo) e hospedada em um serviço de nuvem apropriado para backends, como o Render, AWS, Google Cloud ou em um servidor próprio.
+
+# MongoDB
+
+# Docker
 
