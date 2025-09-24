@@ -119,6 +119,13 @@ O detalhamento dos módulos trás descrição e definição das funcionalidade p
 
 Esse módulo é responsável pelo cadastro, autenticação e gerenciamento de perfis (produtores, coletores, receptores).
 
+### Funcionalidades
+1. Cadastro de Usuário: criação de conta com perfil de papel (produtor, coletor, receptor)
+2. Login/Autenticação: emissão e validação de token de acesso
+3. Consulta de Usuário: obtenção de dados de perfil por ID
+4. Validação de Unicidade: verificação de e-mail/telefone já existentes
+5. Normalização de Dados: padronização de campos comuns (nome, contato)
+
 ### Diagrama de Classe 
 
 ```mermaid
@@ -128,43 +135,42 @@ classDiagram
 
     %% DTOs
     class UserCreateDTO {
-        +name: str
-        +email: str [0..1]
-        +phone: str [0..1]
-        +password: str
+        +name: string
+        +email: string [0..1]
+        +phone: string [0..1]
+        +password: string
         +role: "producer|collector|receiver"
-        +cidadeId: str
-        +estadoId: str
+        +cidadeId: string
+        +estadoId: string
     }
 
     class UserResponseDTO {
-        +id: str
-        +name: str
-        +role: str
+        +id: string
+        +name: string
+        +role: string
     }
 
     class LoginDTO {
-        +email_or_phone: str
-        +password: str
+        +email_or_phone: string
+        +password: string
     }
 
-    class TokenDTO {
-        +access_token: str
-        +refresh_token: str
+    class TokenJWT_DTO {
+        +access_token: string
+        +refresh_token: string
         +expires_in: int
     }
 
     %% Entidade de domínio
     class User {
-        +id: str
-        +name: str
-        +email: str
-        +phone: str
-        +password_hash: str
-        +role: str
-        +profile: dict
-        +cidadeId: str
-        +estadoId: str
+        +id: string
+        +name: string
+        +email: string
+        +phone: string
+        +password_hash: string
+        +role: string
+        +cidadeId: string
+        +estadoId: string
     }
 
     %% Builders
@@ -175,22 +181,22 @@ classDiagram
     }
 
     class ProducerBuilder {
-        +address: str
+        +address: string
         +is_business: Optional [bool]
-        +cnpj: Optional [str]
+        +cnpj: Optional [string]
         +points: int
         +build() User
     }
 
     class CollectorBuilder {
-        +license_plate: Optional [str]
-        +accepted_material: Optional [list [str] ]
+        +license_plate: Optional [string]
+        +accepted_material: Optional [list [string] ]
         +build() User
     }
 
     class ReceiverBuilder {
-        +address: str
-        +accepted_material: Optional [list [str] ]
+        +address: string
+        +accepted_material: Optional [list [string] ]
         +build() User
     }
 
@@ -207,12 +213,12 @@ classDiagram
 
     class UserService {
         +create_user(dto: UserCreateDTO) User
-        +get_user(id: str) User
+        +get_user(id: string) User
     }
 
     class AuthService {
-        +login(dto: LoginDTO) TokenDTO
-        +validate_token(token: str) User
+        +login(dto: LoginDTO) TokenJWT_DTO
+        +validate_token(token: string) User
     }
 
     %% Relações
@@ -226,14 +232,73 @@ classDiagram
     UserService --> UserCreateDTO : recebe
     UserService --> UserResponseDTO : retorna
     AuthService --> LoginDTO : recebe
-    AuthService --> TokenDTO : retorna
+    AuthService --> TokenJWT_DTO : retorna
     UserRepository --> User
     UserBuilder --> User
 ```
 
+### Descrição do Diagrama e Padrões Utilizados
+
+- User: Entidade de domínio com dados base, papel e localização mínima (cidade/estado/país) para integração futura com módulo de Gamificação
+- DTOs (UserCreateDTO, UserResponseDTO, LoginDTO, TokenJWT_DTO): isolam o domínio da camada externa, facilitando validação e versionamento da API.
+- Builders e Factory (Builder/Factory Pattern):
+    - UserBuilder padroniza a criação de usuários; variações específicas (ProducerBuilder, CollectorBuilder, ReceiverBuilder) adicionam dados opcionais sem proliferar construtores.
+    - UserFactory retorna o Builder correto conforme o papel, reduzindo condicionais na Service.
+- UserRepository (Repository Pattern): abstrai persistência e regras de unicidade (e-mail/telefone).
+- Services: UserService orquestra criação e consulta; AuthService autentica e emite tokens, mantendo a lógica de segurança desacoplada.
+- Segurança: senha é armazenada como password_hash; emissão/validação de tokens ocorre via AuthService, permitindo troca futura do provedor de identidade.
+
+---
+
 ### Funcionalidade: Cadastro
+- Objetivo: permitir que uma pessoa crie conta como Produtor, Coletor ou Receptor, validando unicidade e armazenando senha com hash.
+- Pré-condições: Informar ao menos nome, credencial de contato (e-mail ou telefone), senha e papel.
+- Fluxo (texto, simples):
+    1) Usuário preenche dados de cadastro e escolhe o papel
+    2) Sistema valida formato e unicidade de e-mail/telefone
+    3) Builder/Factory cria a entidade User e normaliza dados comuns
+    4) Serviço gera o hash da senha e persiste via repositório
+    5) Retorna UserResponseDTO com ID e papel
+
+Diagrama de Atividade:
+```mermaid
+flowchart TD
+A["Preencher dados de cadastro"] --> B["Validar formato e campos obrigatórios"]
+B --> C{Dados válidos?}
+C -- "Não" --> X["Exibir erros de validação"] --> A
+C -- "Sim" --> D["Checar unicidade de e-mail/telefone"]
+D --> E{Já existe?}
+E -- "Sim" --> Y["Informar conta existente"] --> A
+E -- "Não" --> F["Factory seleciona Builder por papel"]
+F --> G["Gerar hash da senha e construir User"]
+G --> H["Persistir no UserRepository"]
+H --> I["Retornar UserResponseDTO"]
+```
+
+---
 
 ### Funcionalidade: Login/Autenticação
+- Objetivo: autenticar por e-mail/telefone e senha, retornando tokens de acesso.
+- Pré-condições: Conta previamente criada e ativa.
+- Fluxo (texto, simples):
+    1) Usuário informa e-mail ou telefone e a senha
+    2) AuthService consulta o repositório, valida credenciais e compara hash
+    3) Emite TokenJWT_DTO com access_token, refresh_token e expiração
+    4) Retorna sucesso; erros: credenciais inválidas ou usuário inexistente
+
+Diagrama de Atividade:
+```mermaid
+flowchart TD
+A["Informar e-mail/telefone e senha"] --> B["Buscar usuário por credencial"]
+B --> C{Usuário existe?}
+C -- "Não" --> X["Erro: usuário não encontrado"]
+C -- "Sim" --> D["Validar senha por hash"]
+D --> E{Senha confere?}
+E -- "Não" --> Y["Erro: credenciais inválidas"]
+E -- "Sim" --> F["Gerar tokens de acesso e refresh"]
+F --> G["Retornar TokenJWT_DTO"]
+```
+
 
 ---
 ## Módulo de Resíduo
