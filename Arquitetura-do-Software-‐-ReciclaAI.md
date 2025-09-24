@@ -408,15 +408,16 @@ J --> K["Fim"]
 ---
 ## Módulo de Logística
 
-O **Módulo de Logística** é responsável por gerenciar todo o processo de coleta de resíduos, desde o agendamento inicial pelo Produtor até a entrega final ao Receptor. Atua como intermediário entre os diferentes atores do sistema, coordenando a comunicação e o fluxo de trabalho.
+O **Módulo de Logística** é responsável por gerenciar todo o processo de coleta de resíduos, desde o agendamento inicial pelo Produtor até a execução pelo Coletor. Atua como intermediário entre os diferentes atores do sistema, coordenando a comunicação e o fluxo de trabalho.
 
 ### Funcionalidades Principais
 
 1. **Agendamento de Coleta**: Produtores definem disponibilidades flexíveis para coleta
 2. **Aceitação de Coleta**: Coletores escolhem e reservam coletas disponíveis
 3. **Execução da Coleta**: Controle do ciclo de vida com estados bem definidos *(State Pattern)*
-4. **Sistema de Notificações**: Comunicação em tempo real entre os atores
-5. **Histórico de Coletas**: Rastreamento das operações logísticas realizadas
+4. **Sistema de Notificações**: Comunicação em tempo real entre os atores *(Adapter Pattern)*
+5. **Visualização no Mapa**: Exibição de pontos de coleta disponíveis *(Adapter Pattern)*
+6. **Histórico de Coletas**: Rastreamento das operações logísticas realizadas
 
 ### Diagrama de Classes
 
@@ -434,11 +435,12 @@ classDiagram
         +residuos_ids: string[]
         +disponibilidade: DisponibilidadeColeta[]
         +local: string
-        +status: string
+        +status: StatusAgendamento
         +observacoes: string
         +criar()
         +cancelar()
         +marcarComoAceito()
+        +reativar()
         +verificarDisponibilidade(dataHora: datetime): boolean
     }
     
@@ -454,12 +456,12 @@ classDiagram
         +id: string
         +agendamento_id: string
         +coletor_id: string
-        +receptor_id: string
         +residuos_ids: string[]
         +dataHoraInicio: datetime
         +dataHoraFim: datetime
         +local: string
         +observacoes: string
+        +estado: EstadoColeta
         +iniciar()
         +finalizar()
         +cancelar()
@@ -493,8 +495,30 @@ classDiagram
         +getStatusName(): string
     }
     
-    class NotificationService {
+    class NotificationAdapter {
+        <<interface>>
         +enviarNotificacao(destinatarioId: string, mensagem: string, tipo: string): boolean
+    }
+    
+    class NotificationService {
+        -adapter: NotificationAdapter
+        +enviarNotificacao(destinatarioId: string, mensagem: string, tipo: string): boolean
+        +setAdapter(adapter: NotificationAdapter): void
+    }
+    
+    class MapAdapter {
+        <<interface>>
+        +obterPontosColeta(bounds: GeoArea): ColetaPoint[]
+        +exibirPonto(ponto: ColetaPoint): boolean
+        +removerPonto(pontoId: string): boolean
+    }
+    
+    class MapService {
+        -adapter: MapAdapter
+        +carregarPontosColeta(bounds: GeoArea): ColetaPoint[]
+        +adicionarPonto(ponto: ColetaPoint): boolean
+        +removerPonto(pontoId: string): boolean
+        +setAdapter(adapter: MapAdapter): void
     }
     
     %% Classes externas (outros módulos)
@@ -517,7 +541,6 @@ classDiagram
     Agendamento "1" --> "1..*" Residuo : inclui
     
     Coleta "1" --> "1" User : executadaPor(collector)
-    Coleta "1" --> "1" User : entreguePara(receiver)
     Coleta "1" --> "1..*" Residuo : transporta
     Coleta "1" --> "1" EstadoColeta : estado
     
@@ -526,17 +549,24 @@ classDiagram
     EstadoColeta <|-- Concluida
     EstadoColeta <|-- Cancelada
     
+    NotificationService --> NotificationAdapter
+
+    MapService --> MapAdapter
+    
     Coleta ..> NotificationService : usa
     Agendamento ..> NotificationService : usa
+    Coleta ..> MapService : usa
 ```
 
 ### **Classes Principais**
 
 **Agendamento**
-- Representa a intenção inicial de coleta criada pelo Produtor
+- Representa a **solicitação de coleta** criada pelo Produtor (analogia: solicitação de corrida no Uber)
 - Utiliza estrutura NoSQL flexível com array de `DisponibilidadeColeta` para horários complexos
-- Status simples (string) pois tem poucas transições lineares
+- **StatusAgendamento**: enum simples ("pendente", "aceito", "cancelado") pois tem transições lineares
 - Método `verificarDisponibilidade()` valida se uma data/hora está dentro das janelas definidas
+- **Apenas o Produtor pode cancelar** um agendamento pendente
+- Método `reativar()` permite que agendamentos voltem ao estado "pendente" quando uma coleta aceita é cancelada
 
 **DisponibilidadeColeta**
 - Objeto embarcado (NoSQL) que define janelas temporais flexíveis
@@ -544,27 +574,31 @@ classDiagram
 - Atributo `ativo` permite desativação temporária sem perda de dados
 
 **Coleta**
-- Encapsula o processo logístico de execução da coleta
-- **Aplica o padrão State** através do relacionamento com `EstadoColeta` para gerenciar o ciclo de vida complexo (Pendente → Em Andamento → Concluída/Cancelada)
-- Métodos públicos (`iniciar()`, `finalizar()`, `cancelar()`) são a **API pública** que delega para o estado atual, eliminando condicionais complexas
-- Cada estado encapsula suas próprias regras de transição, facilitando manutenção e adição de novos estados
-- Responsável apenas pela logística, não pelo tracking pós-entrega dos resíduos
+- Representa a **execução efetiva da coleta** após aceite pelo Coletor (analogia: corrida em andamento no Uber)
+- **Aplica o padrão State** através do atributo `estado: EstadoColeta` que mantém **referência ao objeto estado atual**
+- Métodos públicos (`iniciar()`, `finalizar()`, `cancelar()`) delegam para o estado atual
+- **Ambos Produtor e Coletor podem cancelar** uma coleta em andamento
+- Quando cancelada, **reativa automaticamente o agendamento original** para novo aceite
+
+### **Padrões de Projeto Implementados**
 
 **EstadoColeta (Classe Abstrata)**
-- **Implementação do State Pattern**: Define a interface comum para todos os estados concretos
-- Cada método retorna boolean indicando sucesso/falha da transição
-- **Estados específicos**: Cada estado concreto implementa apenas os métodos que fazem sentido para aquele contexto:
-  - **Pendente**: Permite apenas `iniciar()`, transicionando para `EmAndamento`
-  - **EmAndamento**: Permite `finalizar()` (→ `Concluida`) ou `cancelar()` (→ `Cancelada`)  
+- **Implementação do State Pattern**: O estado é persistido como **referência ao objeto estado concreto**
+- **Estados específicos**:
+  - **Pendente**: Permite apenas `iniciar()` → transiciona para `EmAndamento`
+  - **EmAndamento**: Permite `finalizar()` → `Concluida` ou `cancelar()` → `Cancelada`
   - **Concluida/Cancelada**: Estados finais, apenas `getStatusName()`
-- Garante consistência nas mudanças de estado e facilita extensibilidade
+- **Quando cancelada**: Além de mudar o estado, chama `agendamento.reativar()` para permitir novo aceite
 
-**NotificationService**
-- Serviço centralizado responsável por enviar notificações aos usuários do sistema
-- Método genérico `enviarNotificacao()` com parâmetro `tipo` oferece flexibilidade para diferentes templates de mensagem
-- Desacoplado das classes de domínio através de interface simples, mantendo baixo acoplamento
-- Permite múltiplos canais de comunicação (email, push, SMS) através de configuração
-- Integração direta com `Coleta` e `Agendamento` para notificar eventos importantes (criação, aceite, conclusão)
+**NotificationService com Adapter Pattern**
+- **NotificationAdapter**: Interface que define contrato para envio de notificações
+- **Benefícios**: Permite trocar provedores (SendGrid → AWS SES) sem alterar código de negócio
+- **NotificationService**: Classe principal que usa o adapter, permitindo troca em runtime
+
+**MapService com Adapter Pattern**
+- **MapAdapter**: Interface para operações de mapa (exibir/remover pontos, obter área)
+- **Benefícios**: Permite experimentar diferentes provedores de mapa sem reescrever lógica
+- **MapService**: Centraliza operações de mapa, delegando para adapter configurado
 
 ### **Classes Externas**
 
@@ -574,23 +608,33 @@ classDiagram
 - Relacionamentos explícitos mostram cardinalidades e responsabilidades
 - Comunicação via IDs para baixo acoplamento
 
-### **Relacionamentos e Decisões de Design**
+### **Dinâmica do Sistema (Analogia Uber)**
 
-- **Agendamento → Coleta (0..1)**: Um agendamento pode não gerar coleta se não for aceito
-- **Composição com DisponibilidadeColeta**: Objetos embarcados aproveitam flexibilidade NoSQL
-- **Referências por ID**: Evita dependências circulares entre módulos
-- **Cardinalidade 1..***: Reflete realidade de múltiplos resíduos por operação
+1. **Agendamento = Solicitação de Corrida**
+   - Produtor cria agendamento (status: "pendente")
+   - Fica visível no mapa para coletores durante disponibilidades
+   - **Apenas produtor pode cancelar** neste estágio
+
+2. **Coleta = Corrida Aceita**
+   - Coletor aceita → cria `Coleta` (estado: Pendente)
+   - Agendamento muda para "aceito"
+   - **Ambos podem cancelar** a partir deste ponto
+   - **Se cancelada**: coleta vai para "Cancelada" + agendamento volta para "pendente"
+
+3. **Execução = Corrida em Andamento**
+   - Coletor inicia → estado muda para "EmAndamento"
+   - Coletor finaliza → estado muda para "Concluida"
 
 ---
 
 ### Funcionalidade: Agendar Coleta (Produtor)
-- Objetivo: permitir que o Produtor agende a coleta de seus resíduos informando local e janelas de disponibilidade.
+- **Objetivo**: permitir que o Produtor agende a coleta de seus resíduos informando local e janelas de disponibilidade.
 - **Fluxo**:
   1) Produtor seleciona os resíduos que deseja descartar
   2) Define o local de coleta e as disponibilidades de data/horário
   3) Confirma os dados
-  4) Sistema cria o Agendamento (status = pendente)
-  5) Resíduos ficam visíveis no mapa para coletores nas janelas informadas
+  4) Sistema cria o Agendamento (status = "pendente")
+  5) MapService adiciona ponto no mapa para coletores visualizarem nas janelas informadas
 
 #### Diagrama de Atividade:
 ```mermaid
@@ -598,7 +642,7 @@ flowchart TD
 A["Selecionar resíduos"] --> B["Definir local e disponibilidades"]
 B --> C["Revisar e confirmar"]
 C --> D["Criar Agendamento - status pendente"]
-D --> E["Exibir resíduos no mapa para Coletores durante a disponibilidade"]
+D --> E["MapService adiciona ponto no mapa durante disponibilidade"]
 E --> F["Fim"]
 ```
 
@@ -606,37 +650,35 @@ E --> F["Fim"]
 
 - **Pré-condições**: Coletor autenticado; coletas disponíveis no mapa.
 - **Fluxo**:
-  1) Coletor abre o mapa e visualiza coletas disponíveis
+  1) Coletor visualiza pontos através do MapService
   2) Seleciona um ponto e consulta detalhes
-  3) Aceita a coleta no app
-  4) Sistema atualiza o status para em_andamento e notifica o produtor da aceitação
-  5) O sistema retorna o endereço de coleta e o Coletor se desloca até o local por conta própria, fora do app
-  6) No local, confere os resíduos
-  7) Se estiver tudo certo, conclui a coleta; caso contrário, cancela informando motivo
-- Pós-condições: Status atualizado para concluida ou cancelada; notificação somente na aceitação para o produtor; receptor não é notificado.
+  3) Aceita a coleta no app → cria objeto Coleta (estado: Pendente)
+  4) Sistema atualiza agendamento para "aceito" e notifica produtor via NotificationService
+  5) MapService remove ponto do mapa (não disponível para outros coletores)
+  6) Coletor se desloca até o local (fora do app)
+  7) No local, inicia coleta → estado muda para "EmAndamento"
+  8) Confere os resíduos e decide: concluir (→ "Concluida") ou cancelar (→ "Cancelada" + agendamento reativado)
 
 #### Diagrama de Atividade
 
 ```mermaid
 flowchart TD
-A["Abrir mapa e ver coletas disponíveis"] --> B["Ver detalhes do ponto"]
-B --> C["Aceitar coleta no app"]
-C --> D["Atualizar status para em_andamento e notificar produtor"]
-D --> E["Deslocar-se até o local - fora do app"]
-E --> F{"Resíduos conferem com o anunciado?"}
-F -- "Sim" --> G["Concluir coleta - status concluida"]
-F -- "Não" --> H["Cancelar coleta - informar motivo"]
-G --> I["Fim"]
-H --> I["Fim"]
+A["MapService: visualizar coletas disponíveis"] --> B["Ver detalhes do ponto"]
+B --> C["Aceitar coleta - criar Coleta estado Pendente"]
+C --> D["Agendamento vira 'aceito' + NotificationService notifica produtor"]
+D --> E["MapService remove ponto do mapa"]
+E --> F["Deslocar-se até o local - fora do app"]
+F --> G["Iniciar coleta - estado EmAndamento"]
+G --> H{"Resíduos conferem?"}
+H -- "Sim" --> I["Concluir coleta - estado Concluida"]
+H -- "Não" --> J["Cancelar coleta - estado Cancelada + reativar agendamento"]
+I --> K["Fim"]
+J --> K["Fim"]
 ```
 
 ---
 
-Em resumo, o módulo organiza a logística de coletas com separação clara de responsabilidades:  
-- *Agendamento* como ponto de partida,  
-- *Coleta* como processo em execução,  
-- *EstadoColeta* garantindo consistência no ciclo de vida,  
-- *NotificationService* garantindo que todos os usuários envolvidos sejam informados de forma reativa.
+**Resumo**: O módulo organiza a logística com separação clara de responsabilidades, aplicando padrões State e Adapter para flexibilidade e manutenibilidade. A dinâmica Produtor-Coletor segue o modelo Uber, garantindo fluxo intuitivo e controle adequado de cancelamentos.
 
 ---
 ## Módulo de Recompensas e Gamificação
