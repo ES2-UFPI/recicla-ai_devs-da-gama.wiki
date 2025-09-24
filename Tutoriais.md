@@ -751,42 +751,152 @@ import { useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
+import '../styles/Mapa.css';
 
-const mockPontos = [
-  { id: 'p1', lat: -23.55, lng: -46.63, titulo: 'Ponto A' },
-  { id: 'p2', lat: -23.57, lng: -46.62, titulo: 'Ponto B' },
-];
+// Solução para corrigir os ícones do Leaflet no Vite
+import markerIcon from 'leaflet/dist/images/marker-icon.png';
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 
-// Corrige ícone padrão do Leaflet
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
-  iconUrl: 'https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png',
-  shadowUrl: 'https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png',
+  iconUrl: markerIcon,
+  iconRetinaUrl: markerIcon2x,
+  shadowUrl: markerShadow,
 });
+
+const mockPontos = [
+    { id: 'p1', lat: -5.0561750518919, lng: -42.78985923139746, titulo: 'Depto. Computação UFPI' }, // Departamento de Computação
+    { id: 'p2', lat: -5.056682307320944, lng: -42.79735257825805, titulo: 'CCHL UFPI' }, // CCHL
+];
 
 const Mapa = () => {
   const [pontos] = useState(mockPontos);
-  const center: [number, number] = [-23.55, -46.63];
+const center: [number, number] = [
+    (pontos[0].lat + pontos[1].lat) / 2,
+    (pontos[0].lng + pontos[1].lng) / 2,
+];
 
   return (
-    <div>
-      <h2>Mapa de Pontos de Coleta</h2>
-      <MapContainer center={center} zoom={13} style={{ height: 400 }}>
-        <TileLayer
-          attribution='&copy; OpenStreetMap contributors'
-          url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
-        />
-        {pontos.map((p) => (
-          <Marker key={p.id} position={[p.lat, p.lng]}>
-            <Popup>{p.titulo}</Popup>
-          </Marker>
-        ))}
-      </MapContainer>
+    <div className="mapa-container">
+      <h2>📍 Mapa de Pontos de Coleta</h2>
+      <div className="mapa-wrapper">
+        <MapContainer center={center} zoom={13} className="leaflet-container">
+          <TileLayer
+            attribution='&copy; OpenStreetMap contributors'
+            url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+          />
+          {pontos.map((p) => (
+            <Marker key={p.id} position={[p.lat, p.lng]}>
+              <Popup>
+                <strong>♻️ {p.titulo}</strong>
+                <br />
+                Ponto de coleta disponível
+              </Popup>
+            </Marker>
+          ))}
+        </MapContainer>
+      </div>
     </div>
   );
 };
 
 export default Mapa;
+```
+
+```css
+/*src/styles/Mapa.css*/
+.mapa-container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.mapa-container h2 {
+  color: #1976d2;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+.mapa-wrapper {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+}
+
+.leaflet-container {
+  height: 400px !important;
+  width: 100% !important;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #e0e0e0;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-content {
+  color: #222;
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 500;
+}
+
+.leaflet-popup-tip {
+  background: #fff;
+}
+
+/* Customização dos controles de zoom */
+.leaflet-control-zoom {
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  border: none !important;
+}
+
+.leaflet-control-zoom a {
+  background: #388e3c !important;
+  color: #fff !important;
+  border: none !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  text-align: center !important;
+  font-weight: bold !important;
+  transition: background 0.2s !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #2e7d32 !important;
+}
+
+/* Estilização dos marcadores personalizados */
+.custom-marker {
+  background: #388e3c;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .mapa-wrapper {
+    padding: 0.5rem;
+  }
+  
+  .leaflet-container {
+    height: 300px !important;
+  }
+  
+  .mapa-container h2 {
+    font-size: 1.5rem;
+  }
+}
 ```
 
 ### 3) Adicionar rota
