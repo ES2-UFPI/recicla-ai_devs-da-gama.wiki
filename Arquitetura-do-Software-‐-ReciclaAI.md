@@ -133,6 +133,8 @@ classDiagram
         +phone: str [0..1]
         +password: str
         +role: "producer|collector|receiver"
+        +cidadeId: str
+        +estadoId: str
     }
 
     class UserResponseDTO {
@@ -161,9 +163,8 @@ classDiagram
         +password_hash: str
         +role: str
         +profile: dict
-        +cidadeId: string
-        +estadoId: string
-        +paisId: string
+        +cidadeId: str
+        +estadoId: str
     }
 
     %% Builders
