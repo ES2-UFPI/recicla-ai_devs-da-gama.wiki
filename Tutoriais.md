@@ -1100,7 +1100,7 @@ def deletar_residuo(residuo_id: int):
 ### Exemplo 3: Persistência real com MongoDB (Docker)
 
 #### Tutorial em Vídeo:
-[a](url)
+[Primeiros Passos com FastAPI: Persistência com MongoDB (ReciclaAI)](https://youtu.be/pSk8mtR2YaM)
 
 #### Tutorial MongoDB via Docker
 ##### 1. Subir o MongoDB via Docker
