@@ -6,19 +6,7 @@ A ideia é oferecer um guia inicial, simples e funcional, para que todos os memb
 
 ---
 
-# 📖 Tutorial de React — ReciclaAI
-
-## 📌 Contexto
-O **React** será responsável pelo **frontend do ReciclaAI**, fornecendo a interface responsiva que conecta produtores, coletores e receptores de resíduos recicláveis.  
-
-### Por que React?
-- 🔄 **Reutilização de componentes** → facilita criar telas padronizadas (listas, formulários, cards).  
-- ⚡ **Performance** → usa Virtual DOM para renderizar apenas o que mudou.  
-- 🌍 **Ecossistema maduro** → bibliotecas prontas para rotas, mapas, gráficos, autenticação etc.  
-- 📱 **Portabilidade futura** → facilita a migração para **React Native**, caso o ReciclaAI evolua para app mobile nativo.  
-- ✅ **Integração fácil** → comunica-se naturalmente com a API FastAPI via HTTP/JSON.  
-
----
+# Tutorial de React — ReciclaAI
 
 ## 🛠️ Preparação do Ambiente
 
@@ -26,7 +14,7 @@ O **React** será responsável pelo **frontend do ReciclaAI**, fornecendo a inte
 O **Node.js** é necessário para rodar o ambiente de desenvolvimento do React e o gerenciador de pacotes **npm** (ou yarn).  
 Recomendamos instalar a versão **LTS (Long Term Support)**.  
 
-🔗 [Download oficial do Node.js](https://nodejs.org/)  
+[Download oficial do Node.js](https://nodejs.org/)  
 
 Após a instalação, verifique se tudo está correto:  
 
@@ -34,7 +22,6 @@ Após a instalação, verifique se tudo está correto:
 node -v
 npm -v
 ```
-
 
 ### 2. Criar o projeto React com TypeScript
 Você pode criar o projeto React de duas formas principais:
@@ -63,7 +50,7 @@ Abra o navegador em [http://localhost:5173](http://localhost:5173) para ver o ap
 ---
 
 
-## 🚀 Primeiro Passo no React — ReciclaAI
+## Primeiro Passo no React — ReciclaAI
 
 Agora que já temos o projeto React criado e rodando (`npm start` ou `npm run dev`), vamos começar a construir nossa aplicação.
 
@@ -72,12 +59,12 @@ Neste guia você vai aprender:
 - Criar um componente Navbar.
 - Configurar o React Router para navegar entre páginas.
 
-### 🎥 Tutorial em Vídeo
+### Tutorial em Vídeo
 
 Se preferir aprender assistindo, confira o tutorial completo em vídeo:  
 [https://youtu.be/s2u0AsXAIVA](https://youtu.be/s2u0AsXAIVA)
 
-### 📝 1. Hello World no React
+### 1. Hello World no React
 
 O arquivo `src/App.tsx` é o **componente principal** da nossa aplicação.  
 Ele funciona como a página inicial do projeto — é a partir dele que outros componentes serão renderizados.
@@ -165,7 +152,7 @@ p {
   A tela deve atualizar automaticamente e mostrar a mensagem acima.
 
 
-### 🌐 2. Configurando o React Router
+### 2. Configurando o React Router
 
 O React Router é a biblioteca oficial para criar rotas em aplicações React.
 
@@ -222,7 +209,7 @@ Para testar as rotas, acesse manualmente os endereços no navegador:
 
 Em breve, criaremos a Navbar para facilitar a navegação entre as páginas.
 
-### 🧩 3. Criando a Navbar
+### 3. Criando a Navbar
 
 Agora vamos criar nosso primeiro componente: uma barra de navegação.
 
@@ -277,7 +264,7 @@ const App = () => (
 
 Dessa forma, a Navbar ficará visível e funcional em todas as rotas da aplicação.
 
-### ✅ Recapitulando
+### Recapitulando
 
 Até agora você aprendeu a:
 
@@ -287,11 +274,11 @@ Até agora você aprendeu a:
 
 ---
 
-## 🔌 Conectando o Frontend à API (axios)
+## Conectando o Frontend à API (axios)
 
 Vamos agora integrar o React à API FastAPI (mock) já disponível em http://localhost:8000.
 
-### 🎥 Tutorial em Vídeo
+### Tutorial em Vídeo
 
 Se preferir aprender assistindo, confira o tutorial completo em vídeo:  
 [https://youtu.be/Kn5jlE_ttos](https://youtu.be/Kn5jlE_ttos)
@@ -338,7 +325,7 @@ export interface AgendamentoCreate {
 
 ---
 
-## 📄 Páginas: Histórico e Novo Agendamento
+## Páginas: Histórico e Novo Agendamento
 
 ### 1) Histórico (GET /agendamentos)
 
@@ -733,7 +720,7 @@ export default Navbar;
 
 ---
 
-## 🗺️ Página de Mapa (Leaflet)
+## Página de Mapa (Leaflet)
 
 ### 1) Instalar dependências
 ```bash
@@ -906,7 +893,7 @@ export default Mapa;
 ---
 
 
-## 🏗️ Build de Produção
+## Build de Produção
 
 Quando terminar o desenvolvimento, gere o build otimizado do app.
 
@@ -922,11 +909,11 @@ npm run build
 npm run preview
 ```
 
-⚠️ Em produção, o app não roda em container de desenvolvimento. Ele será buildado e hospedado em um servidor ou serviço estático (como Vercel, Netlify ou hospedagem própria).
+Em produção, o app não roda em container de desenvolvimento. Ele será buildado e hospedado em um servidor ou serviço estático (como Vercel, Netlify ou hospedagem própria).
 
 ---
 
-## ✅ Recapitulação
+## Recapitulação
 
 Você aprendeu a:
 - Criar app React com TypeScript (via CRA ou Vite).
