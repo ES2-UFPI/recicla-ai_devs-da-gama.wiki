@@ -78,8 +78,6 @@ Neste guia você vai aprender:
 Se preferir aprender assistindo, confira o tutorial completo em vídeo:  
 [https://youtu.be/s2u0AsXAIVA](https://youtu.be/s2u0AsXAIVA)
 
-> **Observação:** A sintaxe dos códigos React no vídeo pode estar um pouco diferente dos exemplos da wiki, pois este tutorial está mais atualizado. No entanto, os códigos do vídeo também funcionam.
-
 ### 📝 1. Hello World no React
 
 O arquivo `src/App.tsx` é o **componente principal** da nossa aplicação.  
