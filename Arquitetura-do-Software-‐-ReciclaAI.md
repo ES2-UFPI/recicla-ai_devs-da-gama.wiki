@@ -455,6 +455,7 @@ classDiagram
     class Coleta {
         +id: string
         +agendamento_id: string
+        +produtor_id: string
         +coletor_id: string
         +residuos_ids: string[]
         +dataHoraInicio: datetime
