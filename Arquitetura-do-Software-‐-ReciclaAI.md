@@ -121,8 +121,7 @@ Esse módulo é responsável pelo cadastro, autenticação e gerenciamento de pe
 
 ### Diagrama de Classe 
 
-```mermaid
-classDiagram
+```mermaidclassDiagram
     direction LR
 
     %% DTOs
@@ -160,6 +159,9 @@ classDiagram
         +password_hash: str
         +role: str
         +profile: dict
+        +cidadeId: string
+        +estadoId: string
+        +paisId: string
     }
 
     %% Builders
@@ -173,6 +175,7 @@ classDiagram
         +address: str
         +is_business: Optional [bool]
         +cnpj: Optional [str]
+        +points: int
         +build() User
     }
 
@@ -696,10 +699,10 @@ O Módulo de Recompensas e Gamificação é responsável por gerenciar o sistema
 
 ### Interações Externas
 
-- **Coleta e Descarte**: Consome os dados de coleta para calcular e atribuir pontos.
+- **Coleta e Descarte**: Consome os dados de coleta para calcular e atribuir pontos (Com o modelo de State para facilitar a visualização e acompanhamento dos eventos).
 - **Perfil do Produtor**: Atualiza e exibe progresso, conquistas e ranking do usuário.
 - **Catálogo**: Disponibiliza itens para resgate, gerenciando a troca por pontos.
-- **Notificações**: Solicita o envio de alertas sobre conquistas, níveis e recompensas.
+- **Notificações**: Solicita o envio de alertas sobre conquistas, níveis e recompensas (Fazendo o uso do modelo Adapter para facilitar a mudança das ferramentas de notificação, caso necessário).
 
 ---
 
@@ -707,31 +710,33 @@ O Módulo de Recompensas e Gamificação é responsável por gerenciar o sistema
 
 ```mermaid
 classDiagram
-    class Usuario {
+    class User {
+        <<external>>
         +String id
         +String nome
         +String cidadeId
         +String estadoId
         +String paisId
-        +int pontos
+        +int points
         +adicionarPontos(int quantidade)
     }
 
     class Coleta {
+        <<external>>
         +String id
         +String usuarioId
-        +String residuoId
+        +String[] residuos_ids
         +double quantidade
-        +Date data
-        +int pontosCalculados
-        +calcularPontos()
+        +datetime dataHoraInicio
+        +datetime dataHoraFim
+        +calcular()
     }
 
     class Residuo {
+        
+        <<external>>
         +String id
         +String tipo
-        +String categoria
-        +double taxaConversaoPontos
     }
 
     class Ranking {
@@ -748,7 +753,7 @@ classDiagram
         +String descricao
         +int custoPontos
         +boolean disponivel
-        +resgatar(Usuario usuario)
+        +resgatar(User usuario)
     }
 
     class Local {
@@ -757,14 +762,14 @@ classDiagram
         +String tipo
     }
 
-    Usuario "1" -- "*" Coleta : realiza
-    Usuario "1" -- "*" Recompensa : resgata
+    User "1" -- "*" Coleta : realiza
+    User "1" -- "*" Recompensa : resgata
     Coleta "1" -- "1" Residuo : contém
     Ranking "1" -- "1" Local : referencia
-    Usuario "1" -- "3" Local : pertence (cidade, estado, país)
+    User "1" -- "3" Local : pertence (cidade, estado, país)
     
-    Ranking --> Usuario : atualiza
-    Recompensa --> Usuario : debita pontos
+    Ranking --> User : atualiza
+    Recompensa --> User : debita pontos
     Coleta --> Residuo : usa taxa para cálculo
 ```
 
