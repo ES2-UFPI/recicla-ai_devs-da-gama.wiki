@@ -874,6 +874,136 @@ flowchart TD
 ---
 ## Módulo de Comunicação e Notificações
 
+---
+## Módulo de Relatórios e Métricas
+
+O **Módulo de Relatórios e Métricas** é responsável por gerar relatórios ESG para empresas produtoras, consolidando dados de sustentabilidade da plataforma em diferentes formatos (PDF, XLSX, CSV).
+
+### Funcionalidades
+
+1. **Geração de Relatórios ESG**: Consolidação de dados ambientais
+2. **Cálculo de Indicadores**: Processamento de métricas de sustentabilidade
+3. **Filtros de Período**: Data início e fim customizáveis pelo usuário
+4. **Múltiplos Formatos**: Exportação em PDF, XLSX e CSV
+5. **Histórico**: Acesso a relatórios anteriores
+
+### Diagrama de Classes
+
+```mermaid
+classDiagram
+
+    class RelatorioESG {
+        +id: string
+        +empresaId: string
+        +dataInicio: date
+        +dataFim: date
+        +dataGeracao: datetime
+        +totalResiduosGerados: float
+        +totalResiduosColetados: float
+        +co2Evitado: float
+        +impactoAmbiental: float
+        +calcularIndicadores(historicos: HistoricoResiduo[]): void
+    }
+
+    class RelatorioService {
+        -repository: RelatorioRepository
+        -exportador: IExportador
+        +gerarRelatorio(empresaId: string, inicio: date, fim: date): RelatorioESG
+        +obterHistorico(empresaId: string): RelatorioESG[]
+        +exportarRelatorio(relatorioId: string, formato: string): string
+        +setExportador(exportador: IExportador): void
+    }
+
+    class RelatorioRepository {
+        +salvar(relatorio: RelatorioESG): RelatorioESG
+        +buscarPorId(id: string): RelatorioESG
+        +buscarPorEmpresa(empresaId: string): RelatorioESG[]
+    }
+
+    class IExportador {
+        <<interface>>
+        +exportar(relatorio: RelatorioESG): string
+    }
+
+    class ExportadorPDF {
+        +exportar(relatorio: RelatorioESG): string
+    }
+
+    class ExportadorXLSX {
+        +exportar(relatorio: RelatorioESG): string
+    }
+
+    class ExportadorCSV {
+        +exportar(relatorio: RelatorioESG): string
+    }
+
+    class HistoricoResiduo {
+        <<external>>
+        +id: string
+        +residuoId: string
+        +acao: AcaoResiduo
+        +dataHora: datetime
+        +usuarioId: string
+        +detalhes: json
+    }
+
+    %% Relacionamentos
+    RelatorioService --> RelatorioRepository : usa
+    RelatorioService --> IExportador : usa
+    RelatorioService --> RelatorioESG : cria
+    RelatorioService --> HistoricoResiduo : consulta
+
+    IExportador <|-- ExportadorPDF
+    IExportador <|-- ExportadorXLSX
+    IExportador <|-- ExportadorCSV
+
+    RelatorioESG --> HistoricoResiduo : processa
+```
+
+### Classes Principais
+
+#### RelatorioESG
+**Responsabilidade**: Entidade que representa um relatório com seus indicadores calculados. Centraliza os dados do relatório e os cálculos dos indicadores em uma única classe, evitando complexidade desnecessária. O método `calcularIndicadores()` processa o histórico de resíduos para determinar as métricas de sustentabilidade baseadas nos dados já processados pelos outros módulos.
+
+#### RelatorioService
+**Responsabilidade**: Coordena a geração de relatórios e utiliza o padrão Strategy para exportação. Busca dados do `HistoricoResiduo`, cria o relatório, delega os cálculos dos indicadores para a entidade e gerencia a persistência. Para exportação, utiliza o Strategy Pattern alternando entre diferentes exportadores baseado no formato solicitado.
+
+#### Padrão Strategy - IExportador e Implementações
+
+**Aplicação do Strategy Pattern**: A interface `IExportador` define o contrato para exportação, com implementações concretas para cada formato (PDF, XLSX, CSV).
+
+**Por que usar Strategy aqui?**
+- **Flexibilidade**: Facilita adicionar novos formatos sem alterar código existente
+- **Testabilidade**: Cada exportador pode ser testado independentemente
+- **Manutenção**: Mudanças em um formato não afetam outros
+- **Bibliotecas específicas**: Cada formato pode usar sua biblioteca otimizada
+
+#### HistoricoResiduo - Classe Externa
+**Responsabilidade**: Classe do módulo de resíduos que registra todas as ações realizadas com resíduos. O módulo de relatórios consulta esta classe para obter dados consolidados sobre os resíduos no período especificado, sem se preocupar com os detalhes de estados ou transições, delegando essa complexidade para o módulo de resíduos.
+
+### Funcionalidade: Gerar Relatório ESG
+
+#### Diagrama de Atividade
+
+```mermaid
+flowchart TD
+A["Usuário define período (início/fim)"] --> B["RelatorioService.gerarRelatorio()"]
+B --> C["Buscar HistoricoResiduo do período"]
+C --> D["Criar RelatorioESG"]
+D --> E["Calcular indicadores baseado no histórico"]
+E --> F["Salvar no RelatorioRepository"]
+F --> G["Retornar relatório gerado"]
+G --> H{Usuário quer exportar?}
+H -- Não --> I["Fim"]
+H -- Sim --> J["Escolher formato (PDF/XLSX/CSV)"]
+J --> K["RelatorioService.exportarRelatorio()"]
+K --> L["Strategy: selecionar exportador"]
+L --> M["Executar exportação"]
+M --> N["Retornar arquivo gerado"]
+N --> I
+```
+
+**Resumo**: Esta abordagem evita overengineering mantendo apenas a flexibilidade essencial através do Strategy Pattern para exportação, resultando em código mais simples, testável e manutenível.
 
 ---
 
