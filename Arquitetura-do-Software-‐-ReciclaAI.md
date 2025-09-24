@@ -643,7 +643,7 @@ Em resumo, o módulo organiza a logística de coletas com separação clara de r
 
 O Módulo de Recompensas e Gamificação é responsável por gerenciar o sistema de pontuação, converter coletas em recompensas tangíveis e classificar os usuários (produtores) em sistemas de ranking para incentivar a reciclagem.
 
-## Funcionalidades Principais
+### Funcionalidades Principais
 
 - **Sistema de Pontuação**: Conversão de volume de material reciclável em pontos.
 - **Catálogo de Recompensas**: Menu de prêmios e benefícios para resgate com pontos.
@@ -651,7 +651,7 @@ O Módulo de Recompensas e Gamificação é responsável por gerenciar o sistema
 - **Conquistas e Medalhas**: Emblemas virtuais por atingir marcos específicos.
 - **Sistema de Níveis**: Progressão com benefícios conforme a acumulação de pontos.
 
-## Interações Externas
+### Interações Externas
 
 - **Coleta e Descarte**: Consome os dados de coleta para calcular e atribuir pontos.
 - **Perfil do Produtor**: Atualiza e exibe progresso, conquistas e ranking do usuário.
@@ -660,7 +660,7 @@ O Módulo de Recompensas e Gamificação é responsável por gerenciar o sistema
 
 ---
 
-## Diagrama de Classes
+### Diagrama de Classes
 
 ```mermaid
 classDiagram
@@ -736,23 +736,23 @@ classDiagram
 
 ---
 
-## Classes Principais:
+### Classes Principais:
 
-### Usuário:
+#### Usuário:
 - Armazena os dados do produtor, incluindo sua localização (cidadeId, estadoId, paisId) e pontuação total.
 - Método adicionarPontos(int quantidade) credita pontos ao total do usuário e aciona a atualização dos rankings.
 
-### Coleta
+#### Coleta
 - Registra cada transação de entrega de recicláveis, associando um usuário, um resíduo e uma quantidade.
 - Método calcularPontos() calcula os pontos da coleta com base na quantidade × taxaConversaoPontos do resíduo.
 
-### Recompensa
+#### Recompensa
 - Representa um item ou benefício disponível para resgate no catálogo.
 - Método resgatar(Usuario usuario) verifica se a recompensa está disponível e se o usuário tem pontos suficientes, então debita os pontos e finaliza o resgate.
 
 ---
 
-## Funcionalidade: Registrar Coleta e Atribuir Pontos (Sistema)
+### Funcionalidade: Registrar Coleta e Atribuir Pontos (Sistema)
 
 **Objetivo**: Calcular e creditar pontos ao usuário automaticamente quando uma coleta for confirmada, atualizando seus rankings.
 
@@ -785,7 +785,7 @@ flowchart TD
 
 ---
 
-## Funcionalidade: Resgatar Recompensa (Produtor)
+### Funcionalidade: Resgatar Recompensa (Produtor)
 
 **Objetivo**: Permitir que o produtor troque seus pontos por uma recompensa disponível no catálogo.
 
