@@ -1233,8 +1233,7 @@ pip install pydantic
 ```
 
 ### Tutorial em vídeo:
-
-<Adicionar Link>
+[https://youtu.be/E7hRv13Z_0U?si=jvCdfd06q4jvgpiT](https://youtu.be/E7hRv13Z_0U?si=jvCdfd06q4jvgpiT)
 
 ### Código Utilizado:
 
