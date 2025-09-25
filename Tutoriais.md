@@ -1296,5 +1296,92 @@ async def deletar_residuo(residuo_id: str):
 - Como modificar documentos existentes.
 - Como deletar documentos.
 - Conceitos básicos de integração do Atlas com aplicações reais.
-# Docker
+
+# Tutorial Docker - ReciclaAI
+
+## O que é Docker?
+
+Docker é uma plataforma que permite criar, implantar e executar aplicações em containers. Containers isolam a aplicação e suas dependências, garantindo que ela funcione consistentemente em qualquer ambiente.
+
+### Instalação
+
+A instalação é feita por meio do download do Docker Desktop pelo [site](https://docs.docker.com/desktop), onde se deve baixar o instalador (pelo Linux, pode-se fazer o uso do terminal, com o comando "sudo apt install docker-ce docker-ce-cli containerd.io") em seguida fazer a instalação e reiniciar o sistema.
+
+Para verificar se tudo ocorreu bem, o comando "Docker info" pode retornar informações úteis. Após a instalação, deve ser feito o login no sistema Docker.
+
+### Conceitos Básicos
+
+- Imagem: Template read-only com instruções para criar um container
+- Container: Instância executável de uma imagem
+- Dockerfile: Arquivo de texto com instruções para construir uma imagem
+- Registry: Local onde imagens são armazenadas (Docker Hub é o principal)
+
+### Criando uma imagem
+
+- O primeiro passo é acessar o diretório do projeto a ser transformado em uma imagem
+- O arquivo "requirements.txt" é o que contém as dependências necessárias para o funcionamento do projeto. Não é algo obrigatório, as dependências podem ser adicionadas manualmente na criação da imagem, mas facilita muito no caso de uma quantidade muito grande das mesmas.
+- Em seguida, se deve criar o dockerfile, com o mesmo nome e sem extensão. Ele é necessário para a criação da imagem e pode ser compartilhado para a criação de uma mesma imagem em outro ambiente ou dispositivo.
+
+#### Exemplo de Dockerfile
+
+```dockerfile
+# Imagem base
+FROM python:3.9-slim
+
+# Definir diretório de trabalho
+WORKDIR /app
+
+# Copiar arquivos de requisitos
+COPY requirements.txt .
+
+# Instalar dependências
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copiar o código da aplicação
+COPY . .
+
+# Expor a porta
+EXPOSE 5000
+
+# Comando para executar a aplicação
+CMD ["python", "app.py"]
+```
+
+#### Construir a imagem
+
+```bash
+# Sintaxe: docker build -t NOME_DA_IMAGEM:VERSAO CAMINHO
+docker build -t minha-app:1.0 .
+```
+
+#### Listar imagens
+
+```bash
+docker images
+```
+
+#### Executar uma imagem
+
+```bash
+docker run -d -p PORTA_LOCAL:PORTA_CONTAINER NOME_DA_IMAGEM
+
+# Exemplo
+docker run -d -p 5000:5000 minha-app:latest
+```
+
+Parâmetros comuns do docker run:
+
+- -d: Executar em segundo plano (detached mode)
+- -p: Mapeamento de portas (host:container)
+- --name: Nome personalizado para o container
+- -v: Mapeamento de volumes
+- -e: Definir variáveis de ambiente
+
+#### Outras ações
+
+- "docker stop NOME_DO_CONTAINER" ou "Docker stop CONTAINER_ID": interrompe a execução
+- "docker restart NOME_DO_CONTAINER": reinicia o container
+- "docker logs NOME_DO_CONTAINER": verifica os logs do container
+
+
 
