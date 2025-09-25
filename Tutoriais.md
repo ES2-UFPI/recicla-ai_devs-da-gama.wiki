@@ -1196,6 +1196,15 @@ Em um ambiente de produção, o servidor de desenvolvimento (uvicorn com --reloa
 
 # Tutorial de MongoDB - ReciclaAI
 
+## Preparação do Ambiente
+
+### 1. Instalar o driver do mongoDB
+
+#### Instale com:
+```bash
+python -m pip install "pymongo[srv]==3.11"
+```
+
 ### Tutorial em vídeo:
 
 <Adicionar Link>
