@@ -942,6 +942,7 @@ flowchart TD
 
 O Módulo de Comunicação e Notificações é responsável por centralizar a troca de mensagens e o envio de alertas no ReciclaAI. Ele garante a comunicação em tempo real entre usuários e a entrega de notificações automáticas geradas por outros módulos.  
 
+---
 
 ## Funcionalidades Principais  
 - **Chat em Tempo Real:** Troca de mensagens instantâneas entre produtores, coletores e receptores, com histórico armazenado.  
@@ -1077,6 +1078,8 @@ classDiagram
     Notification --> NotificationCreateDTO
     Notification --> NotificationResponseDTO
 ```
+---
+
 ## Descrição do Diagrama e Padrões Utilizados  
 
 ### Entidades  
@@ -1117,6 +1120,8 @@ Isolam o domínio da camada externa, garantindo validação de entrada/saída e 
 - **ChatController:** Expõe endpoints REST/WebSocket para envio e listagem de mensagens.  
 - **NotificationController:** Expõe endpoints para envio, listagem e marcação de notificações como lidas.  
 
+---
+
 ### Funcionalidade: Enviar Notificação (Sistema)
 **Objetivo**: Permitir que o sistema envie notificações automáticas aos usuários com base em eventos disparados por outros módulos.
 
@@ -1133,6 +1138,8 @@ E --> F
 F --> G["Usuário recebe a notificação"]
 G --> H["Fim"]
 ```
+---
+
 ### Funcionalidade: Chat em Tempo Real (Usuário)
 **Objetivo**: Permitir que os usuários troquem mensagens instantâneas relacionadas a eventos da plataforma.
 
