@@ -4,6 +4,8 @@ Esta seção da wiki tem como objetivo reunir tutoriais práticos das tecnologia
 
 A ideia é oferecer um guia inicial, simples e funcional, para que todos os membros da equipe possam rapidamente se ambientar com as ferramentas e conceitos essenciais do projeto e possuirem um nível mínimo de conhecimento comum sobre as tecnologias utilizadas.
 
+Todos os tutoriais podem ser visualizados na nossa [playlist](https://youtube.com/playlist?list=PLCP1Y6v0xuma9HQgeDaBipH6FIq3cKJHY&si=oAQYUUpoRXTOZjK2)
+
 ---
 
 # Tutorial de React - ReciclaAI
