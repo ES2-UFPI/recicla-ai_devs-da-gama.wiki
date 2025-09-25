@@ -1253,6 +1253,15 @@ async def deletar_residuo(residuo_id: str):
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Resíduo não encontrado")
 ```
+#### Como funciona?
+- Conectamos nossa aplicação FastAPI ao **MongoDB Atlas** usando `motor` (driver assíncrono).
+- Criamos um modelo `Residuo` com **Pydantic** para validar os dados de entrada.
+- Implementamos rotas para:
+  - **POST /criarResiduos/** → inserir um novo documento.
+  - **GET /listarResiduos/** → listar até 100 documentos existentes.
+  - **DELETE /deletarResiduos/{id}** → remover um documento pelo seu `_id`.
+- Usamos `bson.ObjectId` para trabalhar com os IDs nativos do MongoDB.
+- Criamos uma função auxiliar (`obj_to_dict`) para converter `_id` em string antes de devolver no JSON.
 
 #### O que você aprende aqui
 - Como criar um cluster no MongoDB Atlas.
