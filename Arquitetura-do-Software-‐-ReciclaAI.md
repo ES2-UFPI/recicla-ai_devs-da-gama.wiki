@@ -942,7 +942,6 @@ flowchart TD
 
 O Módulo de Comunicação e Notificações é responsável por centralizar a troca de mensagens e o envio de alertas no ReciclaAI. Ele garante a comunicação em tempo real entre usuários e a entrega de notificações automáticas geradas por outros módulos.  
 
----
 
 ## Funcionalidades Principais  
 - **Chat em Tempo Real:** Troca de mensagens instantâneas entre produtores, coletores e receptores, com histórico armazenado.  
