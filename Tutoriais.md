@@ -1198,12 +1198,13 @@ Em um ambiente de produção, o servidor de desenvolvimento (uvicorn com --reloa
 
 ## Preparação do Ambiente
 
-### 1. Instalar o driver do mongoDB
+### 1. Instalar o driver do MongoDB (Motor)  
+O **Motor** é o driver assíncrono oficial para MongoDB em Python.  
+Ele já inclui o `pymongo` e o `bson`, usados para trabalhar com `ObjectId`.  
 
 #### Instale com:
 ```bash
-python -m pip install "pymongo[srv]==3.11"
-```
+pip install motor
 
 ### Tutorial em vídeo:
 
