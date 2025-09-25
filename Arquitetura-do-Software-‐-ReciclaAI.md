@@ -1086,38 +1086,32 @@ Armazena remetente, destinatário, conteúdo, data/hora e status de leitura, per
 **Notification:** Entidade de domínio que representa uma notificação do sistema.  
 Inclui tipo (alerta, informativa, crítica), canal de envio (push, e-mail, WhatsApp), conteúdo e status de entrega.  
 
----
 
 ### DTOs  
 **MessageCreateDTO, MessageResponseDTO, NotificationCreateDTO, NotificationResponseDTO**  
 Isolam o domínio da camada externa, garantindo validação de entrada/saída e facilitando o versionamento da API.  
 
----
 
 ### Adapters (Adapter Pattern)  
 - **NotificationAdapter:** Interface que padroniza o envio de notificações.  
 - **EmailNotificationAdapter, PushNotificationAdapter, WhatsAppNotificationAdapter:**  
   Implementações específicas que permitem trocar provedores externos sem alterar a lógica de negócio.  
 
----
 
 ### Factory (Factory/Builder Pattern)  
 - **NotificationFactory:** Identifica o canal configurado pelo usuário e retorna o adapter apropriado, evitando condicionais espalhadas na lógica de serviço.  
 - **NotificationBuilder:** Padroniza a criação de notificações com dados consistentes.  
 
----
 
 ### Repositories (Repository Pattern)  
 - **MessageRepository:** Abstrai a persistência das mensagens de chat.  
 - **NotificationRepository:** Abstrai a persistência e rastreamento das notificações enviadas.  
 
----
 
 ### Services  
 - **ChatService:** Orquestra criação de salas de chat, envio de mensagens e consulta de histórico.  
 - **NotificationService:** Orquestra envio de notificações, consulta preferências do usuário, seleciona o adapter correto e registra o envio.  
 
----
 
 ### Controllers  
 - **ChatController:** Expõe endpoints REST/WebSocket para envio e listagem de mensagens.  
