@@ -1118,6 +1118,7 @@ Isolam o domínio da camada externa, garantindo validação de entrada/saída e 
 - **NotificationController:** Expõe endpoints para envio, listagem e marcação de notificações como lidas.  
 
 ### Funcionalidade: Enviar Notificação (Sistema)
+**Objetivo**: Permitir que o sistema envie notificações automáticas aos usuários com base em eventos disparados por outros módulos.
 
 #### Diagrama de Atividade
 
@@ -1133,6 +1134,7 @@ F --> G["Usuário recebe a notificação"]
 G --> H["Fim"]
 ```
 ### Funcionalidade: Chat em Tempo Real (Usuário)
+**Objetivo**: Permitir que os usuários troquem mensagens instantâneas relacionadas a eventos da plataforma.
 
 #### Diagrama de Atividade
 
