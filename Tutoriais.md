@@ -1205,6 +1205,7 @@ Ele já inclui o `pymongo` e o `bson`, usados para trabalhar com `ObjectId`.
 #### Instale com:
 ```bash
 pip install motor
+```
 
 ### Tutorial em vídeo:
 
