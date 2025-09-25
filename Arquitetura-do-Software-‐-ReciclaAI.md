@@ -1146,7 +1146,7 @@ E -->|Destinatário online| F["Exibir mensagem imediatamente"]
 E -->|Destinatário offline| G["Enviar notificação push de nova mensagem"]
 F --> H["Fim"]
 G --> H
-
+```
 ---
 ## Módulo de Relatórios e Métricas
 
