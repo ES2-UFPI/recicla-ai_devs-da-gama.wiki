@@ -1220,7 +1220,6 @@ from bson import ObjectId
 
 app = FastAPI()
 
-# 🔑 Conexão com o Mongo Atlas
 MONGO_URI = "mongodb+srv://tutorialMongoDB:sGWMrDgQMRvxYs0r@engenhariatutorial.ouz4k6x.mongodb.net/?retryWrites=true&w=majority&appName=EngenhariaTutorial"
 
 client = AsyncIOMotorClient(MONGO_URI)
@@ -1229,35 +1228,39 @@ client = AsyncIOMotorClient(MONGO_URI)
 db = client["Tutorial"]          # database
 residuos_collection = db["Residuos"]  # collection
 
-# Converter ObjectId para string (para poder devolver no JSON)
 def obj_to_dict(obj):
     obj["_id"] = str(obj["_id"])
     return obj
 
-# Modelo de entrada
 class Residuo(BaseModel):
     tipo: str
     quantidade: float
     produtor: str
 
-# Criar resíduo
 @app.post("/criarResiduos/", status_code=201)
 async def criar_residuo(residuo: Residuo):
     result = await residuos_collection.insert_one(residuo.dict())
     return {"id": str(result.inserted_id), **residuo.dict()}
 
-# Listar resíduos
 @app.get("/listarResiduos/")
 async def listar_residuos():
     residuos = await residuos_collection.find().to_list(100)
     return [obj_to_dict(r) for r in residuos]
 
-# Deletar resíduo
 @app.delete("/deletarResiduos/{residuo_id}", status_code=204)
 async def deletar_residuo(residuo_id: str):
     result = await residuos_collection.delete_one({"_id": ObjectId(residuo_id)})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Resíduo não encontrado")
 ```
+
+#### O que você aprende aqui
+- Como criar um cluster no MongoDB Atlas.
+- Como configurar e criar coleções dentro do cluster.
+- Como acessar as coleções e visualizar os dados.
+- Como inserir novos documentos.
+- Como modificar documentos existentes.
+- Como deletar documentos.
+- Conceitos básicos de integração do Atlas com aplicações reais.
 # Docker
 
