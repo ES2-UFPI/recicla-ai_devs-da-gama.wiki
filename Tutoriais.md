@@ -1223,10 +1223,9 @@ app = FastAPI()
 MONGO_URI = "mongodb+srv://tutorialMongoDB:sGWMrDgQMRvxYs0r@engenhariatutorial.ouz4k6x.mongodb.net/?retryWrites=true&w=majority&appName=EngenhariaTutorial"
 
 client = AsyncIOMotorClient(MONGO_URI)
-90
-# Banco e coleçao no Atlas
-db = client["Tutorial"]          # database
-residuos_collection = db["Residuos"]  # collection
+
+db = client["Tutorial"]         
+residuos_collection = db["Residuos"]
 
 def obj_to_dict(obj):
     obj["_id"] = str(obj["_id"])
