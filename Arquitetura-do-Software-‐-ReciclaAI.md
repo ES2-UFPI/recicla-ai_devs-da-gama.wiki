@@ -940,6 +940,145 @@ flowchart TD
 ---
 ## Módulo de Comunicação e Notificações
 
+O Módulo de Comunicação e Notificações é responsável por centralizar a troca de mensagens e o envio de alertas no ReciclaAI. Ele garante a comunicação em tempo real entre usuários e a entrega de notificações automáticas geradas por outros módulos.  
+
+---
+
+## Funcionalidades Principais  
+- **Chat em Tempo Real:** Troca de mensagens instantâneas entre produtores, coletores e receptores, com histórico armazenado.  
+- **Notificações do Sistema:** Envio de mensagens via push, e-mail e WhatsApp (Adapter Pattern para troca de provedores).  
+- **Preferências de Notificação:** Usuários configuram quais canais e tipos de alertas desejam receber.  
+- **Histórico de Notificações:** Registro e rastreamento do status (pendente, enviada, lida).  
+
+### Diagrama de Classes
+
+```mermaid
+classDiagram
+    %% ==========================
+    %% ENTIDADES
+    %% ==========================
+    class Message {
+        +String id
+        +String remetenteId
+        +String destinatarioId
+        +String conteudo
+        +Date timestamp
+        +String status
+        +marcarComoLida()
+    }
+
+    class Notification {
+        +String id
+        +String tipo
+        +String canal
+        +String conteudo
+        +Date timestamp
+        +String status
+        +atualizarStatus()
+        +reenviar()
+    }
+
+    %% ==========================
+    %% DTOs
+    %% ==========================
+    class MessageCreateDTO
+    class MessageResponseDTO
+    class NotificationCreateDTO
+    class NotificationResponseDTO
+
+    %% ==========================
+    %% REPOSITORIES
+    %% ==========================
+    class MessageRepository {
+        +salvar(Message)
+        +listarPorSala(salaId)
+        +atualizarStatus(messageId, status)
+    }
+
+    class NotificationRepository {
+        +salvar(Notification)
+        +listarPorUsuario(usuarioId)
+        +atualizarStatus(notificationId, status)
+    }
+
+    %% ==========================
+    %% SERVICES
+    %% ==========================
+    class ChatService {
+        +criarSala()
+        +enviarMensagem(MessageCreateDTO)
+        +listarMensagens(salaId)
+    }
+
+    class NotificationService {
+        +enviar(NotificationCreateDTO)
+        +reenviar(notificationId)
+        +listarPorUsuario(usuarioId)
+    }
+
+    %% ==========================
+    %% ADAPTERS (Adapter Pattern)
+    %% ==========================
+    class NotificationAdapter {
+        <<interface>>
+        +enviar(Notification)
+    }
+
+    class EmailNotificationAdapter {
+        +enviar(Notification)
+    }
+
+    class PushNotificationAdapter {
+        +enviar(Notification)
+    }
+
+    class WhatsAppNotificationAdapter {
+        +enviar(Notification)
+    }
+
+    %% ==========================
+    %% FACTORY
+    %% ==========================
+    class NotificationFactory {
+        +criarAdapter(canal): NotificationAdapter
+    }
+
+    %% ==========================
+    %% CONTROLLERS
+    %% ==========================
+    class ChatController {
+        +POST enviarMensagem()
+        +GET listarMensagens()
+    }
+
+    class NotificationController {
+        +POST enviarNotificacao()
+        +GET listarNotificacoes()
+        +PATCH marcarComoLida()
+    }
+
+    %% ==========================
+    %% RELACIONAMENTOS
+    %% ==========================
+    ChatService --> MessageRepository
+    NotificationService --> NotificationRepository
+    NotificationService --> NotificationFactory
+    NotificationFactory --> NotificationAdapter
+    NotificationAdapter <|.. EmailNotificationAdapter
+    NotificationAdapter <|.. PushNotificationAdapter
+
+    ChatController --> ChatService
+    NotificationController --> NotificationService
+
+    ChatService --> Message
+    NotificationService --> Notification
+
+    Message --> MessageCreateDTO
+    Message --> MessageResponseDTO
+    Notification --> NotificationCreateDTO
+    Notification --> NotificationResponseDTO
+
+```
 ---
 ## Módulo de Relatórios e Métricas
 
