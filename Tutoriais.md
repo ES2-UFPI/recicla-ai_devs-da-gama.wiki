@@ -1207,6 +1207,31 @@ Ele já inclui o `pymongo` e o `bson`, usados para trabalhar com `ObjectId`.
 pip install motor
 ```
 
+### 2. Instalar o FastAPI  
+Ele facilita a definição de rotas, validação automática de dados e retorno de respostas HTTP.  
+
+#### Instale com:
+```bash
+pip install fastapi
+```
+
+### 3. Instalar o Uvicorn  
+O **Uvicorn** é o servidor ASGI usado para executar a aplicação FastAPI.  
+Ele é responsável por rodar o backend e expor os endpoints para acesso externo.  
+
+#### Instale com:
+```bash
+pip install uvicorn
+```
+### 4. Instalar o Pydantic  
+O **Pydantic** é usado para validação e tipagem dos dados de entrada na aplicação.  
+Ele garante que os modelos (como `Residuo`) recebam os tipos corretos antes de salvar no banco.  
+
+#### Instale com:
+```bash
+pip install pydantic
+```
+
 ### Tutorial em vídeo:
 
 <Adicionar Link>
