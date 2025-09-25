@@ -1117,6 +1117,36 @@ Isolam o domínio da camada externa, garantindo validação de entrada/saída e 
 - **ChatController:** Expõe endpoints REST/WebSocket para envio e listagem de mensagens.  
 - **NotificationController:** Expõe endpoints para envio, listagem e marcação de notificações como lidas.  
 
+### Funcionalidade: Enviar Notificação (Sistema)
+
+#### Diagrama de Atividade
+
+```mermaid
+flowchart TD
+A["Início - Evento ocorre em outro módulo (ex: coleta aceita)"] --> B["Acionar serviço de notificações"]
+B --> C["Selecionar canal de envio (e-mail ou push)"]
+C -->|E-mail| D["Enviar notificação por e-mail"]
+C -->|Push| E["Enviar notificação por push"]
+D --> F["Registrar notificação no histórico"]
+E --> F
+F --> G["Usuário recebe a notificação"]
+G --> H["Fim"]
+```
+### Funcionalidade: Chat em Tempo Real (Usuário)
+
+#### Diagrama de Atividade
+
+```mermaid
+flowchart TD
+A["Início - Usuário acessa chat"] --> B["Criar ou abrir sala de conversa"]
+B --> C["Enviar mensagem no chat"]
+C --> D["Salvar mensagem no histórico"]
+D --> E["Entregar mensagem em tempo real ao destinatário"]
+E -->|Destinatário online| F["Exibir mensagem imediatamente"]
+E -->|Destinatário offline| G["Enviar notificação push de nova mensagem"]
+F --> H["Fim"]
+G --> H
+
 ---
 ## Módulo de Relatórios e Métricas
 
