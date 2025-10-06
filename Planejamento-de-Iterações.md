@@ -30,10 +30,10 @@
 
 | Papel | Nome |
 |-------|------|
-| Dono do Produto, Desenvolvedor e Revisor | Gabriel Lopes |
-| Desenvolvedor e Revisor | José Victor Vieira |
-| Desenvolvedor e Revisor | Pedro Emanuel |
-| Desenvolvedor e Revisor | Thalys Yago |
+| Dono do Produto, Desenvolvedor e Revisor | [Gabriel Lopes](https://github.com/G4brielLB) |
+| Desenvolvedor e Revisor | [José Victor](https://github.com/vickminari) |
+| Desenvolvedor e Revisor | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) |
+| Desenvolvedor e Revisor | [Thalys Yago](https://github.com/ThalysYago) |
 
 ## História Planejada do Sprint
 
