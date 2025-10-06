@@ -49,11 +49,11 @@
 | [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Validar as entradas [Resíduo] | [#34](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/34) | 8 | [José Victor](https://github.com/vickminari) | [ ] |
 | [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criar Telas [Resíduo] | [#35](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/35) | 8 | [Gabriel Lopes](https://github.com/G4brielLB), [José Victor](https://github.com/vickminari) | [ ] |
 | [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criar Endpoints [Resíduo] | [#36](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/36) | 5 | [Thalys Yago](https://github.com/ThalysYago) | [ ] |
-| Sistema de Agendamento | Criação da Tabela de Agendamento no BD | #XX | 5 | [Responsável] | [ ] |
-| Sistema de Agendamento | Criar Telas de Agendamento | #XX | 21 | [Responsável] | [ ] |
-| Sistema de Agendamento | Validar as entradas [Agendamento] | #XX | 8 | [Responsável] | [ ] |
-| Sistema de Agendamento | Lógica de Negócios [Agendamento] | #XX | 8 | [Responsável] | [ ] |
-| Sistema de Agendamento | Endpoints [Agendamento] | #XX | 5 | [Responsável] | [ ] |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Criação da Tabela no BD [Agendamento] | [#38](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/38) | 5 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | [ ] |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Criar Telas de Agendamento | [#37](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/37) | 21 | [Gabriel Lopes](https://github.com/G4brielLB) | [ ] |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Validar as entradas [Agendamento] | [#40](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/40) | 8 | [José Victor](https://github.com/vickminari) | [ ] |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Lógica de Negócios [Agendamento] | [#41](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/41) | 8 | [Gabriel Lopes](https://github.com/G4brielLB), [José Victor](https://github.com/vickminari), [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho), [Thalys Yago](https://github.com/ThalysYago) | [ ] |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Endpoints [Agendamento] | [#42](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/42) | 5 | [Thalys Yago](https://github.com/ThalysYago) | [ ] |
 
 ## Avaliação do Desempenho
 
