@@ -36,9 +36,9 @@
 
 | Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
 |--------------|-----------|--------|--------|-------------|------------|
-| Infraestrutura | Montar docker compose | #XX | 3 | [Responsável] | [x] |
-| Infraestrutura | Estrutura Backend | #XX | 5 | [Responsável] | [ ] |
-| Infraestrutura | Estrutura Frontend | #XX | 8 | [Responsável] | [ ] |
+| Infraestrutura | Montar Docker Compose | #29 | 3 | [Responsável] | [ ] |
+| Infraestrutura | Estrutura Backend (FastAPI) | #XX | 5 | [Responsável] | [ ] |
+| Infraestrutura | Estrutura Frontend (React) | #XX | 8 | [Responsável] | [ ] |
 | Infraestrutura | Criação Conexão do BD | #XX | 2 | [Responsável] | [ ] |
 | Sistema de Usuário | Criação da Tabela de Usuário no BD | #XX | 2 | [Responsável] | [ ] |
 | Sistema de Usuário | Validar as entradas [Usuário] | #XX | 5 | [Responsável] | [ ] |
