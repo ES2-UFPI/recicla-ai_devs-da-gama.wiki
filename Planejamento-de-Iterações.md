@@ -7,10 +7,7 @@
 
 | Data | Versão | Descrição | Ator |
 |------|--------|-----------|------|
-| DD/MM/AAAA | 0.1 | Sprint 1: Planejamento | [Nome do responsável] |
-| DD/MM/AAAA | 0.2 | Sprint 1: Correção Planejamento | [Nome do responsável] |
-| DD/MM/AAAA | 0.3 | Sprint 1: Avaliação de Desempenho | [Nome do responsável] |
-| DD/MM/AAAA | 0.4 | Sprint 1: Review e Retrospective | [Nome do responsável] |
+| 05/10/2025 | 0.1 | Sprint 1: Planejamento | [[Gabriel Lopes](https://github.com/G4brielLB)]] |
 
 ---
 
@@ -30,8 +27,8 @@
 
 | Papel | Nome |
 |-------|------|
-| Dono do Produto, Desenvolvedor e Revisor | [Gabriel Lopes](https://github.com/G4brielLB) |
-| Desenvolvedor e Revisor | [José Victor](https://github.com/vickminari) |
+| Líder, Scrum Master, Desenvolvedor e Revisor | [Gabriel Lopes](https://github.com/G4brielLB) |
+| Product Owner, Desenvolvedor e Revisor | [José Victor](https://github.com/vickminari) |
 | Desenvolvedor e Revisor | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) |
 | Desenvolvedor e Revisor | [Thalys Yago](https://github.com/ThalysYago) |
 
@@ -39,7 +36,7 @@
 
 | Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
 |--------------|-----------|--------|--------|-------------|------------|
-| Infraestrutura | Montar docker compose | #XX | 3 | [Responsável] | [ ] |
+| Infraestrutura | Montar docker compose | #XX | 3 | [Responsável] | [ X ] |
 | Infraestrutura | Estrutura Backend | #XX | 5 | [Responsável] | [ ] |
 | Infraestrutura | Estrutura Frontend | #XX | 8 | [Responsável] | [ ] |
 | Infraestrutura | Criação Conexão do BD | #XX | 2 | [Responsável] | [ ] |
