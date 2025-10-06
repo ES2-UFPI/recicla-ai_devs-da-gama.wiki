@@ -7,7 +7,7 @@
 
 | Data | Versão | Descrição | Ator |
 |------|--------|-----------|------|
-| 05/10/2025 | 0.1 | Sprint 1: Planejamento | [[Gabriel Lopes](https://github.com/G4brielLB)]] |
+| 05/10/2025 | 0.1 | Sprint 1: Planejamento | [[Gabriel Lopes](https://github.com/G4brielLB)] |
 
 ---
 
@@ -36,7 +36,7 @@
 
 | Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
 |--------------|-----------|--------|--------|-------------|------------|
-| Infraestrutura | Montar docker compose | #XX | 3 | [Responsável] | [ X ] |
+| Infraestrutura | Montar docker compose | #XX | 3 | [Responsável] | [x] |
 | Infraestrutura | Estrutura Backend | #XX | 5 | [Responsável] | [ ] |
 | Infraestrutura | Estrutura Frontend | #XX | 8 | [Responsável] | [ ] |
 | Infraestrutura | Criação Conexão do BD | #XX | 2 | [Responsável] | [ ] |
