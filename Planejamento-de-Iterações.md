@@ -20,11 +20,11 @@
 
 | Descrição | Valor |
 |-----------|-------|
-| Data de Início | DD/MM/AAAA |
-| Data de Término | DD/MM/AAAA |
-| Total de Pontos | 125 |
+| Data de Início | DD/10/2025 |
+| Data de Término | DD/10/2025 |
+| Total de Pontos | 130 |
 | Duração | XX dias |
-| Líder | [Nome do líder] |
+| Líder | [[Gabriel Lopes](https://github.com/G4brielLB)] |
 
 ## Papéis
 
