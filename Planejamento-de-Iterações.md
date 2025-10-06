@@ -7,7 +7,7 @@
 
 | Data | Versão | Descrição | Ator |
 |------|--------|-----------|------|
-| 05/10/2025 | 0.1 | Sprint 1: Planejamento | [[Gabriel Lopes](https://github.com/G4brielLB)] |
+| 05/10/2025 | 0.1 | Sprint 1: Planejamento | [Gabriel Lopes](https://github.com/G4brielLB) |
 
 ---
 
@@ -36,10 +36,10 @@
 
 | Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
 |--------------|-----------|--------|--------|-------------|------------|
-| Infraestrutura | Montar Docker Compose | #29 | 3 | [Responsável] | [ ] |
-| Infraestrutura | Estrutura Backend (FastAPI) | #XX | 5 | [Responsável] | [ ] |
-| Infraestrutura | Estrutura Frontend (React) | #XX | 8 | [Responsável] | [ ] |
-| Infraestrutura | Criação Conexão do BD | #XX | 2 | [Responsável] | [ ] |
+| Infraestrutura | Montar Docker Compose | [#29](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/29) | 3 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | [ ] |
+| Infraestrutura | Estrutura Backend (FastAPI) | [#27](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/27) | 5 | [José Victor](https://github.com/vickminari) | [ ] |
+| Infraestrutura | Estrutura Frontend (React) | [#28](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/28) | 8 | [Gabriel Lopes](https://github.com/G4brielLB) | [ ] |
+| Infraestrutura | Criação Conexão do BD | [#22](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/22) | 2 | [Thalys Yago](https://github.com/ThalysYago) | [ ] |
 | Sistema de Usuário | Criação da Tabela de Usuário no BD | #XX | 2 | [Responsável] | [ ] |
 | Sistema de Usuário | Validar as entradas [Usuário] | #XX | 5 | [Responsável] | [ ] |
 | Sistema de Usuário | Criar Telas [Usuário] | #XX | 21 | [Responsável] | [ ] |
