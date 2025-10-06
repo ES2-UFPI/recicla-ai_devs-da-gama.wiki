@@ -36,8 +36,8 @@
 
 | Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
 |--------------|-----------|--------|--------|-------------|------------|
-| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Montar Docker Compose | [#29](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/29) | 3 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | - [ ] |
-| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Estrutura Backend (FastAPI) | [#27](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/27) | 5 | [José Victor](https://github.com/vickminari) | - [ ] |
+| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Montar Docker Compose | [#29](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/29) | 3 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | [ ] |
+| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Estrutura Backend (FastAPI) | [#27](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/27) | 5 | [José Victor](https://github.com/vickminari) | [ ] |
 | [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Estrutura Frontend (React) | [#28](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/28) | 8 | [Gabriel Lopes](https://github.com/G4brielLB) | [ ] |
 | [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Criação Conexão do BD | [#22](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/22) | 2 | [Thalys Yago](https://github.com/ThalysYago) | [ ] |
 | [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criação da Tabela no BD [Usuário] | [#21](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/21) | 2 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | [ ] |
