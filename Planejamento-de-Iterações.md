@@ -26,7 +26,7 @@
 | Duração | XX dias |
 | Líder | [[Gabriel Lopes](https://github.com/G4brielLB)] |
 
-## Papéis
+## Papeis
 
 | Papel | Nome |
 |-------|------|
@@ -105,7 +105,7 @@
 | Duração | XX dias |
 | Líder | [Nome do líder] |
 
-### Papéis
+### Papeis
 
 | Papel | Nome |
 |-------|------|
@@ -159,7 +159,7 @@
 | Duração | XX dias |
 | Líder | [Nome do líder] |
 
-## Papéis
+## Papeis
 
 | Papel | Nome |
 |-------|------|
