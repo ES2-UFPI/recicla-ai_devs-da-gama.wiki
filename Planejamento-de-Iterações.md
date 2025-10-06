@@ -41,14 +41,14 @@
 | [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Estrutura Frontend (React) | [#28](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/28) | 8 | [Gabriel Lopes](https://github.com/G4brielLB) | [ ] |
 | [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Criação Conexão do BD | [#22](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/22) | 2 | [Thalys Yago](https://github.com/ThalysYago) | [ ] |
 | [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criação da Tabela no BD [Usuário] | [#21](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/21) | 2 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | [ ] |
-| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Validar as entradas [Usuário] | #XX | 5 | [Responsável] | [ ] |
-| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criar Telas [Usuário] | #XX | 21 | [Responsável] | [ ] |
-| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criar Endpoints [Usuário] | #XX | 5 | [Responsável] | [ ] |
-| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Regras de Negócio [Usuário] | #XX | 8 | [Responsável] | [ ] |
-| Sistema de Resíduo | Criação da Tabela de Resíduo no BD | #XX | 3 | [Responsável] | [ ] |
-| Sistema de Resíduo | Validar as entradas [Resíduo] | #XX | 8 | [Responsável] | [ ] |
-| Sistema de Resíduo | Criar Telas [Resíduo] | #XX | 8 | [Responsável] | [ ] |
-| Sistema de Resíduo | Criar Endpoints [Resíduo] | #XX | 5 | [Responsável] | [ ] |
+| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Validar as entradas [Usuário] | [#23](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/23) | 5 | [José Victor](https://github.com/vickminari) | [ ] |
+| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criar Telas [Usuário] | [#26](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/26) | 21 | [Gabriel Lopes](https://github.com/G4brielLB) | [ ] |
+| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criar Endpoints [Usuário] | [#31](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/31) | 5 | [Thalys Yago](https://github.com/ThalysYago) | [ ] |
+| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Regras de Negócio [Usuário] | [#32](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/32) | 8 | [Gabriel Lopes](https://github.com/G4brielLB), [José Victor](https://github.com/vickminari), [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho), [Thalys Yago](https://github.com/ThalysYago) | [ ] |
+| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criação da Tabela de Resíduo no BD | [#33](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/33) | 3 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | [ ] |
+| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Validar as entradas [Resíduo] | [#34](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/34) | 8 | [José Victor](https://github.com/vickminari) | [ ] |
+| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criar Telas [Resíduo] | [#35](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/35) | 8 | [Gabriel Lopes](https://github.com/G4brielLB), [José Victor](https://github.com/vickminari) | [ ] |
+| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criar Endpoints [Resíduo] | [#36](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/36) | 5 | [Thalys Yago](https://github.com/ThalysYago) | [ ] |
 | Sistema de Agendamento | Criação da Tabela de Agendamento no BD | #XX | 5 | [Responsável] | [ ] |
 | Sistema de Agendamento | Criar Telas de Agendamento | #XX | 21 | [Responsável] | [ ] |
 | Sistema de Agendamento | Validar as entradas [Agendamento] | #XX | 8 | [Responsável] | [ ] |
