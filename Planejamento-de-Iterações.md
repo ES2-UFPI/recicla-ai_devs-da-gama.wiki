@@ -68,6 +68,7 @@
 | [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Schemas [Usuário] | [#74](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/74) | 3 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | - [ ] |
 | [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Repository [Usuário] | [#75](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/75) | 5 | [Thalys Yago](https://github.com/ThalysYago) | - [ ] |
 | [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Endpoints [Usuário] | [#76](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/76) | 5 | [José Victor](https://github.com/vickminari) | - [ ] |
+| [Segurança do Sistema](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/81) | Permissão de acesso a páginas no frontend baseada no "role" do usuário | [#80](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/80) | 5 | [Gabriel Lopes](https://github.com/G4brielLB) | - [ ] |
 
 ## Avaliação do Desempenho
 
