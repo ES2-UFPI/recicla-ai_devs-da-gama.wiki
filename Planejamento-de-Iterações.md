@@ -19,7 +19,7 @@
 |-----------|-------|
 | Data de Início | 09/10/2025 |
 | Data de Término | 21/10/2025 |
-| Total de Pontos | 130 |
+| Total de Pontos | 163* |
 | Duração | 12 dias |
 | Líder | [Gabriel Lopes](https://github.com/G4brielLB) |
 
