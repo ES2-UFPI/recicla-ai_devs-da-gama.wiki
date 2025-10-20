@@ -18,9 +18,9 @@
 | Descrição | Valor |
 |-----------|-------|
 | Data de Início | 09/10/2025 |
-| Data de Término | 21/10/2025 |
-| Total de Pontos | 168* |
-| Duração | 12 dias |
+| Data de Término | 23/10/2025 |
+| Total de Pontos | 232 |
+| Duração | 14 dias |
 | Líder | [Gabriel Lopes](https://github.com/G4brielLB) |
 
 ## Papeis
@@ -68,7 +68,17 @@
 | [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Schemas [Usuário] | [#74](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/74) | 3 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | - [ ] |
 | [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Repository [Usuário] | [#75](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/75) | 5 | [Thalys Yago](https://github.com/ThalysYago) | - [ ] |
 | [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Endpoints [Usuário] | [#76](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/76) | 5 | [José Victor](https://github.com/vickminari) | - [ ] |
-| [Segurança do Sistema](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/81) | Permissão de acesso a páginas no frontend baseada no "role" do usuário | [#80](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/80) | 5 | [Gabriel Lopes](https://github.com/G4brielLB) | - [ ] |
+| [Localizar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/2) | Lógica de Negócios [Localização] | [#95](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/95) | 5 | [José Victor](https://github.com/vickminari), [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | - [ ] |
+| [Localizar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/2) | Endpoints [Localização] | [#96](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/96) | 3 | [José Victor](https://github.com/vickminari), [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | - [ ] |
+| [Localizar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/2) | Telas [Localização] | [#97](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/97) | 8 | [Gabriel Lopes](https://github.com/G4brielLB) | - [ ] |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Models [Coleta] | [#98](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/98) | 3 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | - [ ] |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Schemas [Coleta] | [#99](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/99) | 5 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | - [ ] |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Repositories (CRUD) [Coleta] | [#100](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/100) | 3 | [Thalys Yago](https://github.com/ThalysYago) | - [ ] |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Lógica de Negócio [Coleta] | [#101](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/101) | 21 | [Gabriel Lopes](https://github.com/G4brielLB), [José Victor](https://github.com/vickminari), [Thalys Yago](https://github.com/ThalysYago) | - [ ] |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Endpoints [Coleta] | [#102](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/102) | 3 | [Thalys Yago](https://github.com/ThalysYago) | - [ ] |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Telas [Coleta] | [#103](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/103) | 13 | [Gabriel Lopes](https://github.com/G4brielLB) | - [ ] |
+
+
 
 ## Avaliação do Desempenho
 
