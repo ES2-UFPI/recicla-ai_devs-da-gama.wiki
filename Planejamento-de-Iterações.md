@@ -7,7 +7,8 @@
 
 | Data | Versão | Descrição | Ator |
 |------|--------|-----------|------|
-| 05/10/2025 | 0.1 | Sprint 1: Planejamento | [Gabriel Lopes](https://github.com/G4brielLB) |
+| 05/10/2025 | 0.1.0 | Sprint 1: Planejamento | [Gabriel Lopes](https://github.com/G4brielLB) |
+| 20/10/2025 | 0.1.1 | Sprint 1: Adição de Issues | [Gabriel Lopes](https://github.com/G4brielLB) |
 
 ---
 
@@ -76,7 +77,7 @@
 | [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Repositories (CRUD) [Coleta] | [#100](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/100) | 3 | [Thalys Yago](https://github.com/ThalysYago) | ✅ |
 | [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Lógica de Negócio [Coleta] | [#101](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/101) | 21 | [Gabriel Lopes](https://github.com/G4brielLB), [José Victor](https://github.com/vickminari), [Thalys Yago](https://github.com/ThalysYago) | ✅ |
 | [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Endpoints [Coleta] | [#102](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/102) | 3 | [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Telas [Coleta] | [#103](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/103) | 13 | [Gabriel Lopes](https://github.com/G4brielLB) | - [ ] |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Telas [Coleta] | [#103](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/103) | 13 | [Gabriel Lopes](https://github.com/G4brielLB) | ✅ |
 
 
 
