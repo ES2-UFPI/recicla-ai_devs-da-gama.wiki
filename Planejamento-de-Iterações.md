@@ -84,10 +84,10 @@
 
 | Membro | Desempenho | Avaliação |
 |--------|------------|-----------|
-| Gabriel Lopes | [Descrição] | [Avaliação] |
-| José Victor Vieira | [Descrição] | [Avaliação] |
-| Pedro Emanuel | [Descrição] | [Avaliação] |
-| Thalys Yago | [Descrição] | [Avaliação] |
+| Gabriel Lopes | Desenvolveu com êxito todas as funções atribuídas, focadas no Frontend e auxiliando na elaboração de fluxos | 1.0 |
+| José Victor Vieira | Desenvolveu com êxito todas as funções atribuídas, focadas no Backend, principalmente desenvolvendo a camada de Services | 1.0 |
+| Pedro Emanuel | Desenvolveu com êxito todas as funções atribuídas, focadas no Backend, principalmente desenvolvendo Models e Schemas | 1.0 |
+| Thalys Yago | Desenvolveu com êxito todas as funções atribuídas, focadas no Backend, principalmente desenvolvendo Repositories e Endpoints | 1.0 |
 
 ## Sprint Review
 
