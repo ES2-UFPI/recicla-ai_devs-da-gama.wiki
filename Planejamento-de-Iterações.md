@@ -9,6 +9,7 @@
 |------|--------|-----------|------|
 | 05/10/2025 | 0.1.0 | Sprint 1: Planejamento | [Gabriel Lopes](https://github.com/G4brielLB) |
 | 20/10/2025 | 0.1.1 | Sprint 1: Adição de Issues | [Gabriel Lopes](https://github.com/G4brielLB) |
+| 27/10/2025 | 0.1.2 | Sprint 1: Review & Retrospective | [Gabriel Lopes](https://github.com/G4brielLB) |
 
 ---
 
@@ -93,26 +94,37 @@
 ## Sprint Review
 
 ### Planejado
-* [Descrever funcionalidades planejadas]
-* [Item planejado 2]
-* [Item planejado 3]
+* Estruturar o projeto de forma organizada e modularizada para o pleno desenvolvimento da aplicação por parte dos desenvolvedores
+* Implementar o módulo de Usuário (Cadastro/Login/Autenticação)
+* Implementar módulo de Resíduo (Cadastro/Histórico)
+* Implementar funcionalidade de Agendamento de Coleta para o [produtor]
+* Implementar funcionalidade de Localizar, Selecionar e Coletar resíduos para o [coletor]
+
 
 ### Implementado
-* [Descrever funcionalidades implementadas]
-* [Item implementado 2]
-* [Item implementado 3]
+* Projeto com pastas bem organizadas, modularizado, estruturado e com docker compose
+* Funcionalidades do módulo de Usuário minimamente implementadas
+* Funcionalidades do módulo de Resíduo implementadas
+* Funcionalidade de Agendamento de Coleta implementada, ainda com pequenos bugs
+* Funcionalidades de Localizar, Selecionar e Coletar resíduos implementadas, ainda com pequenos bugs
+
 
 ## Sprint Retrospective
 
-### Problemas
-* [Descrever problemas encontrados]
-* [Problema 2]
-* [Problema 3]
+### Problemas Identificados
 
-### Ações
-* [Descrever ações de melhoria]
-* [Ação 2]
-* [Ação 3]
+* **Dailys muito longas**: Algumas reuniões diárias chegavam a ultrapassar os 30 minutos de duração, comprometendo o andamento das atividades.
+* **Uso inadequado das Dailys**: Algumas vezes as dailys eram utilizadas para discutir detalhes técnicos e decisões de implementação, quando deveriam ser apenas para alinhamento rápido.
+* **Tarefas mal divididas**: No início da Sprint, as tarefas não foram quebradas da melhor forma. Foi necessário criar subissues e novas issues ao longo da Sprint para atender os requisitos da aplicação.
+* **Capacidade de trabalho da equipe subestimada**: A equipe terminou todas as tarefas inicialmente previstas antes do prazo, o que mostra que mais tarefas poderiam ter sido adicionadas à Sprint.
+* **Falta de sintonia entre desenvolvedores backend e frontend**: No momento da integração entre Frontend e Backend surgiram alguns percalços, especialmente com Frontend dependente da API para realizar testes e alguns desalinhamentos entre parâmetros passados pelas requisições, impedindo o prosseguimento pleno das atividades.
+
+### Ações de Melhoria
+
+* **Preparação antes das Dailys**: Antes da reunião, cada integrante da equipe deve pensar no que fez e no que vai fazer, para otimizar e reduzir o tempo médio das reuniões diárias.
+* **Separar discussões técnicas**: Criar momentos específicos para discutir implementação e deixar as Dailys apenas para alinhamento e impedimentos.
+* **Usar a experiência desta Sprint**: Aplicar o que foi aprendido com erros e acertos, para fragmentar melhor as tarefas e estimar os pontos de forma mais realista nas próximas Sprints.
+* **Melhorar sintonia Backend-Frontend**: No início da próxima Sprint, estabelecer uma forma de trabalho para organizar o desenvolvimento entre backend e frontend pensando em otimizar o trabalho dos desenvolvedores
 
 ---
 
