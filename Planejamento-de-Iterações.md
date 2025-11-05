@@ -38,47 +38,47 @@
 
 ### Planejamento Inicial
 
-| Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
-|--------------|-----------|--------|--------|-------------|------------|
-| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Montar Docker Compose | [#29](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/29) [#47](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/47) [#55](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/55) | 3 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho), [José Victor](https://github.com/vickminari) | ✅ |
-| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Estrutura Backend (FastAPI) | [#27](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/27) | 5 | [José Victor](https://github.com/vickminari) | ✅ |
-| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Estrutura Frontend (React) | [#28](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/28) | 8 | [Gabriel Lopes](https://github.com/G4brielLB) | ✅ |
-| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Criação Conexão do BD | [#22](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/22) | 2 | [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criação da Tabela no BD [Usuário] | [#21](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/21) [#52](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/52) | 2 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | ✅ |
-| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Validar as entradas [Usuário] | [#23](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/23) [#51](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/51) | 5 | [José Victor](https://github.com/vickminari), [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | ✅ |
-| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criar Telas [Usuário] | [#26](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/26) [#53](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/53) | 21 | [Gabriel Lopes](https://github.com/G4brielLB) | ✅ |
-| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criar Endpoints [Usuário] | [#31](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/31) | 5 | [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Regras de Negócio [Usuário] | [#32](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/32) | 8 | [Gabriel Lopes](https://github.com/G4brielLB), [José Victor](https://github.com/vickminari), [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho), [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criação da Tabela de Resíduo no BD | [#33](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/33) | 3 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | ✅ |
-| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Validar as entradas [Resíduo] | [#34](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/34) | 8 | [José Victor](https://github.com/vickminari) | ✅ |
-| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criar Telas [Resíduo] | [#35](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/35) [#59](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/59) | 8 | [Gabriel Lopes](https://github.com/G4brielLB), [José Victor](https://github.com/vickminari) | ✅ |
-| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criar Endpoints [Resíduo] | [#36](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/36) | 5 | [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Criação da Tabela no BD [Agendamento] | [#38](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/38) | 5 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | ✅ |
-| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Criar Telas de Agendamento | [#37](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/37) [#70](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/70) | 21 | [Gabriel Lopes](https://github.com/G4brielLB) | ✅ |
-| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Validar as entradas [Agendamento] | [#40](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/40) | 8 | [José Victor](https://github.com/vickminari) | ✅ |
-| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Lógica de Negócios [Agendamento] | [#41](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/41) | 8 | [Gabriel Lopes](https://github.com/G4brielLB), [José Victor](https://github.com/vickminari), [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho), [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Endpoints [Agendamento] | [#42](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/42) | 5 | [Thalys Yago](https://github.com/ThalysYago) | ✅ |
+| Backlog Item | Atividade | Issues | Pontos | Finalizada |
+|--------------|-----------|--------|--------|------------|
+| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Montar Docker Compose | [#29](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/29) [#47](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/47) [#55](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/55) | 3 | ✅ |
+| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Estrutura Backend (FastAPI) | [#27](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/27) | 5 | ✅ |
+| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Estrutura Frontend (React) | [#28](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/28) | 8 | ✅ |
+| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Criação Conexão do BD | [#22](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/22) | 2 | ✅ |
+| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criação da Tabela no BD [Usuário] | [#21](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/21) [#52](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/52) | 2 | ✅ |
+| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Validar as entradas [Usuário] | [#23](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/23) [#51](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/51) | 5 | ✅ |
+| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criar Telas [Usuário] | [#26](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/26) [#53](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/53) | 21 | ✅ |
+| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Criar Endpoints [Usuário] | [#31](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/31) | 5 | ✅ |
+| [Cadastro/Login de Usuário](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Regras de Negócio [Usuário] | [#32](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/32) | 8 | ✅ |
+| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criação da Tabela de Resíduo no BD | [#33](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/33) | 3 | ✅ |
+| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Validar as entradas [Resíduo] | [#34](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/34) | 8 | ✅ |
+| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criar Telas [Resíduo] | [#35](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/35) [#59](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/59) | 8 | ✅ |
+| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criar Endpoints [Resíduo] | [#36](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/36) | 5 | ✅ |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Criação da Tabela no BD [Agendamento] | [#38](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/38) | 5 | ✅ |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Criar Telas de Agendamento | [#37](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/37) [#70](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/70) | 21 | ✅ |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Validar as entradas [Agendamento] | [#40](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/40) | 8 | ✅ |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Lógica de Negócios [Agendamento] | [#41](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/41) | 8 | ✅ |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Endpoints [Agendamento] | [#42](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/42) | 5 | ✅ |
 
 ### Tarefas adicionadas durante a Sprint
 
-| Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
-|--------------|-----------|--------|--------|-------------|------------|
-| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criação de CRUD Resíduo | [#62](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/62) | 5 | [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Lógica de Negócio Resíduo | [#68](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/68) | 13 | [José Victor](https://github.com/vickminari) | ✅ |
-| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Crud [Agendamento] | [#71](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/71) | 5 | [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Model [Usuário] | [#73](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/73) | 2 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | ✅ |
-| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Schemas [Usuário] | [#74](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/74) | 3 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | ✅ |
-| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Repository [Usuário] | [#75](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/75) | 5 | [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Endpoints [Usuário] | [#76](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/76) | 5 | [José Victor](https://github.com/vickminari) | ✅ |
-| [Localizar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/2) | Lógica de Negócios [Localização] | [#95](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/95) | 5 | [José Victor](https://github.com/vickminari), [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | ✅ |
-| [Localizar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/2) | Endpoints [Localização] | [#96](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/96) | 3 | [José Victor](https://github.com/vickminari), [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | ✅ |
-| [Localizar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/2) | Telas [Localização] | [#97](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/97) | 8 | [Gabriel Lopes](https://github.com/G4brielLB) | ✅ |
-| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Models [Coleta] | [#98](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/98) | 3 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | ✅ |
-| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Schemas [Coleta] | [#99](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/99) | 5 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | ✅ |
-| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Repositories (CRUD) [Coleta] | [#100](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/100) | 3 | [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Lógica de Negócio [Coleta] | [#101](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/101) | 21 | [Gabriel Lopes](https://github.com/G4brielLB), [José Victor](https://github.com/vickminari), [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Endpoints [Coleta] | [#102](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/102) | 3 | [Thalys Yago](https://github.com/ThalysYago) | ✅ |
-| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Telas [Coleta] | [#103](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/103) | 13 | [Gabriel Lopes](https://github.com/G4brielLB) | ✅ |
+| Backlog Item | Atividade | Issues | Pontos | Finalizada |
+|--------------|-----------|--------|--------|------------|
+| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Criação de CRUD Resíduo | [#62](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/62) | 5 | ✅ |
+| [Cadastro de Resíduo](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/1) | Lógica de Negócio Resíduo | [#68](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/68) | 13 | ✅ |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Crud [Agendamento] | [#71](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/71) | 5 | ✅ |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Model [Usuário] | [#73](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/73) | 2 | ✅ |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Schemas [Usuário] | [#74](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/74) | 3 | ✅ |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Repository [Usuário] | [#75](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/75) | 5 | ✅ |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Modificar Endpoints [Usuário] | [#76](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/76) | 5 | ✅ |
+| [Localizar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/2) | Lógica de Negócios [Localização] | [#95](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/95) | 5 | ✅ |
+| [Localizar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/2) | Endpoints [Localização] | [#96](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/96) | 3 | ✅ |
+| [Localizar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/2) | Telas [Localização] | [#97](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/97) | 8 | ✅ |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Models [Coleta] | [#98](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/98) | 3 | ✅ |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Schemas [Coleta] | [#99](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/99) | 5 | ✅ |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Repositories (CRUD) [Coleta] | [#100](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/100) | 3 | ✅ |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Lógica de Negócio [Coleta] | [#101](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/101) | 21 | ✅ |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Endpoints [Coleta] | [#102](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/102) | 3 | ✅ |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Telas [Coleta] | [#103](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/103) | 13 | ✅ |
 
 
 
@@ -134,18 +134,18 @@
 
 | Descrição | Valor |
 |-----------|-------|
-| Data de Início | DD/MM/AAAA |
-| Data de Término | DD/MM/AAAA |
+| Data de Início | 06/10/2025 |
+| Data de Término | 26/10/2025 |
 | Total de Pontos | [Pontos] |
-| Duração | XX dias |
-| Líder | [Nome do líder] |
+| Duração | 20 dias |
+| Líder | [José Victor](https://github.com/vickminari) |
 
 ### Papeis
 
 | Papel | Nome |
 |-------|------|
 | Dono do Produto, Desenvolvedor e Revisor | Gabriel Lopes |
-| Desenvolvedor e Revisor | José Victor Vieira |
+| Líder, Scrum Master, Desenvolvedor e Revisor | José Victor Vieira |
 | Desenvolvedor e Revisor | Pedro Emanuel |
 | Desenvolvedor e Revisor | Thalys Yago |
 
