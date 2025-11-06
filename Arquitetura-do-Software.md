@@ -185,6 +185,7 @@ classDiagram
         +is_business: Optional [bool]
         +cnpj: Optional [string]
         +points: int
+        +ranking: int
         +build() User
     }
 
