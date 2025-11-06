@@ -10,6 +10,7 @@
 | 05/10/2025 | 0.1.0 | Sprint 1: Planejamento | [Gabriel Lopes](https://github.com/G4brielLB) |
 | 20/10/2025 | 0.1.1 | Sprint 1: Adição de Issues | [Gabriel Lopes](https://github.com/G4brielLB) |
 | 27/10/2025 | 0.1.2 | Sprint 1: Review & Retrospective | [Gabriel Lopes](https://github.com/G4brielLB) |
+| 05/11/2025 | 0.2.0 | Sprint 2: Planejamento | [José Victor](https://github.com/vickminari) |
 
 ---
 
@@ -135,25 +136,35 @@
 | Descrição | Valor |
 |-----------|-------|
 | Data de Início | 06/10/2025 |
-| Data de Término | 26/10/2025 |
-| Total de Pontos | [Pontos] |
-| Duração | 20 dias |
+| Data de Término | 20/10/2025 |
+| Total de Pontos | 143 |
+| Duração | 14 dias |
 | Líder | [José Victor](https://github.com/vickminari) |
 
 ### Papeis
 
 | Papel | Nome |
 |-------|------|
-| Dono do Produto, Desenvolvedor e Revisor | Gabriel Lopes |
-| Líder, Scrum Master, Desenvolvedor e Revisor | José Victor Vieira |
-| Desenvolvedor e Revisor | Pedro Emanuel |
-| Desenvolvedor e Revisor | Thalys Yago |
+| Dono do Produto, Desenvolvedor e Revisor | [Gabriel Lopes](https://github.com/G4brielLB) |
+| Líder, Scrum Master, Desenvolvedor e Revisor | [José Victor](https://github.com/vickminari) |
+| Desenvolvedor e Revisor | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) |
+| Desenvolvedor e Revisor | [Thalys Yago](https://github.com/ThalysYago) |
 
 ## História Planejada do Sprint
 
-| Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
-|--------------|-----------|--------|--------|-------------|------------|
-| [Item] | [Atividade] | #XX | [Pontos] | [Responsável] | [ ] |
+| Backlog Item | Atividade | Issues | Pontos | Finalizada |
+|--------------|-----------|--------|--------|------------|
+| [Cadastro/Login de Usuários](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Refatorar Usuário com Factory Method | [#118](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/118) | 21 |  |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Resolver incoerencias temporais (timezone) | [#119](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/119) | 8 |  |
+| [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Criação do Inventário do Coletor | [#120](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/120) | 5 |  |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Coleta Parcial ou Integral | [#121](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/121) | 5 |  |
+| [Visualização das Receptoras](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/93) | Implementar Visualizar Receptoras [Coletor] | [#122](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/122) [#123](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/123) [#124](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/124) [#125](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/125) | 14 |  |
+| [Entrega da Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/94) | Implementar Entrega da Coleta | [#126](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/126) [#127](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/127) [#128](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/128) [#129](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/129) [#130](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/130) [#131](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/131) | 24 |  |
+| [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Sistema de Rankings | [#133](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/133) [#148](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/148) [#149](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/149) [#150](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/150) | 16 |  |
+| [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Sistema de Pontos | [#134](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/134) [#135](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/135) | 5 |  |
+| [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Visualizar Recompensas | [#137](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/137) [#138](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/138) [#139](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/139) [#140](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/140) [#141](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/141) [#142](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/142) | 22 |  |
+| [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Resgatar Recompensas | [#143](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/143) [#151](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/151) | 8 |  |
+| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Realizar Deploy do Projeto | [#144](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/144) [#145](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/145) [#146](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/146) [#147](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/147) | 15 |  |
 
 ## Avaliação do Desempenho
 
