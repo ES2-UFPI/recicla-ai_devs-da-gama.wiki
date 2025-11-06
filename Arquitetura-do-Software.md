@@ -190,14 +190,13 @@ classDiagram
     }
 
     class CollectorBuilder {
-        +license_plate: Optional [string]
-        +accepted_material: Optional [list [string] ]
+        +inventory: list [string]
         +build() User
     }
 
     class ReceiverBuilder {
         +address: string
-        +accepted_material: Optional [list [string] ]
+        +accepted_material: list [string]
         +build() User
     }
 
