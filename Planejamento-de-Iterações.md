@@ -1,7 +1,6 @@
 # Atalhos
 * [1ª Iteração](#1ª-iteração)
 * [2ª Iteração](#2ª-iteração)
-* [3ª Iteração](#3ª-iteração)
 
 # Histórico de revisões deste documento
 
@@ -137,7 +136,7 @@
 |-----------|-------|
 | Data de Início | 06/10/2025 |
 | Data de Término | 20/10/2025 |
-| Total de Pontos | 143 |
+| Total de Pontos | 156 |
 | Duração | 14 dias |
 | Líder | [José Victor](https://github.com/vickminari) |
 
@@ -157,68 +156,14 @@
 | [Cadastro/Login de Usuários](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Refatorar Usuário com Factory Method | [#118](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/118) | 21 |  |
 | [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Resolver incoerencias temporais (timezone) | [#119](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/119) | 8 |  |
 | [Coletar Resíduos](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/3) | Criação do Inventário do Coletor | [#120](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/120) [#157](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/157) [#158](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/158) | 8 |  |
-| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Coleta Parcial ou Integral | [#121](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/121) | 5 |  |
+| [Agendar Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/6) | Coleta Parcial ou Integral | [#121](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/121) [#174](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/174) | 10 |  |
 | [Visualização das Receptoras](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/93) | Implementar Visualizar Receptoras [Coletor] | [#122](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/122) [#123](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/123) [#124](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/124) [#125](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/125) | 14 |  |
 | [Entrega da Coleta](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/94) | Implementar Entrega da Coleta | [#126](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/126) [#127](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/127) [#128](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/128) [#129](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/129) [#130](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/130) [#131](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/131) | 24 |  |
 | [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Sistema de Rankings | [#133](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/133) [#148](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/148) [#149](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/149) [#150](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/150) | 16 |  |
 | [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Sistema de Pontos | [#134](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/134) [#135](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/135) | 5 |  |
 | [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Visualizar Recompensas | [#137](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/137) [#138](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/138) [#139](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/139) [#140](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/140) [#141](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/141) [#142](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/142) | 22 |  |
-| [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Resgatar Recompensas | [#143](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/143) [#151](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/151) | 8 |  |
+| [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Resgatar Recompensas | [#143](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/143) [#151](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/151) [#177](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/177) [#178](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/178) [#179](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/179) | 16 |  |
 | [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Realizar Deploy do Projeto | [#144](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/144) [#145](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/145) [#146](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/146) [#147](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/147) | 15 |  |
-
-## Avaliação do Desempenho
-
-| Membro | Desempenho | Avaliação |
-|--------|------------|-----------|
-| Gabriel Lopes | [Descrição] | [Avaliação] |
-| José Victor Vieira | [Descrição] | [Avaliação] |
-| Pedro Emanuel | [Descrição] | [Avaliação] |
-| Thalys Yago | [Descrição] | [Avaliação] |
-
-## Sprint Review
-
-### Planejado
-* [Item planejado]
-
-### Implementado
-* [Item implementado]
-
-## Sprint Retrospective
-
-### Problemas
-* [Problema identificado]
-
-### Ações
-* [Ação de melhoria]
-
----
-
-# 3ª Iteração
-
-## Informações do Sprint
-
-| Descrição | Valor |
-|-----------|-------|
-| Data de Início | DD/MM/AAAA |
-| Data de Término | DD/MM/AAAA |
-| Total de Pontos | [Pontos] |
-| Duração | XX dias |
-| Líder | [Nome do líder] |
-
-## Papeis
-
-| Papel | Nome |
-|-------|------|
-| Dono do Produto, Desenvolvedor e Revisor | Gabriel Lopes |
-| Desenvolvedor e Revisor | José Victor Vieira |
-| Desenvolvedor e Revisor | Pedro Emanuel |
-| Desenvolvedor e Revisor | Thalys Yago |
-
-## História Planejada do Sprint
-
-| Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
-|--------------|-----------|--------|--------|-------------|------------|
-| [Item] | [Atividade] | #XX | [Pontos] | [Responsável] | [ ] |
 
 ## Avaliação do Desempenho
 
