@@ -99,16 +99,107 @@ A autenticação e autorização de usuários será realizada por meio de **toke
 
 ---
 
+## Padrões de Projeto Aplicados
+
+O ReciclaAI implementa diversos **padrões de projeto** consolidados para garantir qualidade, manutenibilidade e escalabilidade do código. Abaixo estão listados todos os padrões utilizados no sistema e suas respectivas aplicações:
+
+### 1. Builder Pattern
+- **Onde**: Criação de usuários no **Módulo de Usuários**
+- **Classes**: `UserBuilder`, `ProducerBuilder`, `CollectorBuilder`, `ReceiverBuilder`
+- **Justificativa**: Permite construir objetos User complexos de forma incremental e type-safe, com validações específicas para cada role (produtor, coletor, receptor), evitando construtores sobrecarregados
+
+### 2. Factory Pattern
+- **Onde**: Seleção de builders no **Módulo de Usuários** e criação de categorias no **Módulo de Resíduos**
+- **Classes**: `UserBuilderFactory` (seleciona builder adequado por role), `CategoriaResiduo.criarResiduo()` (Factory Method)
+- **Justificativa**: Centraliza a lógica de criação de objetos, eliminando condicionais espalhados e facilitando a adição de novos tipos
+
+### 3. Repository Pattern
+- **Onde**: Camada de persistência em **todos os módulos**
+- **Classes**: `UserRepository`, `ResiduoRepository`, `ColetaRepository`, `RankingRepository`, `MessageRepository`, `NotificationRepository`, etc.
+- **Justificativa**: Abstrai completamente o acesso ao MongoDB, permitindo fácil substituição do banco de dados sem impactar Services, Controllers ou Views
+
+### 4. State Pattern
+- **Onde**: Gerenciamento de estados de coleta no **Módulo de Logística**
+- **Classes**: `EstadoColeta` (abstrata), `Pendente`, `EmAndamento`, `Concluida`, `Cancelada`
+- **Justificativa**: Encapsula transições de estado complexas com regras específicas, tornando o código limpo e facilitando a adição de novos estados
+
+### 5. Observer Pattern
+- **Onde**: Rastreabilidade de resíduos no **Módulo de Resíduos**
+- **Classes**: `HistoricoResiduo` registra automaticamente eventos (`CRIADO`, `AGENDADO`, `COLETADO`, `ENTREGUE`)
+- **Justificativa**: Garante auditoria completa do ciclo de vida dos resíduos sem acoplamento direto entre componentes, permitindo rastreabilidade transparente
+
+### 6. Adapter Pattern
+- **Onde**: Integrações externas no **Módulo de Logística** e **Módulo de Comunicação**
+- **Classes**: 
+  - `NotificationAdapter` (interface) com implementações `EmailNotificationAdapter`, `PushNotificationAdapter`, `WhatsAppNotificationAdapter`
+  - `MapAdapter` (interface) para diferentes provedores de mapas
+- **Justificativa**: Permite trocar provedores externos (ex: SendGrid → AWS SES, Google Maps → Mapbox) sem alterar a lógica de negócio
+
+### 7. DTO (Data Transfer Object) Pattern
+- **Onde**: Camada de comunicação em **todos os módulos**
+- **Classes**: `UserCreateDTO`, `UserResponseDTO`, `LoginDTO`, `TokenJWT_DTO`, `MessageCreateDTO`, `NotificationCreateDTO`, etc.
+- **Justificativa**: Isola o modelo de domínio da API externa, facilitando validação automática (via Pydantic), versionamento e segurança por design
+
+### Resumo
+O projeto implementa **7 padrões de projeto** distintos, garantindo:
+- ✅ **Separação de responsabilidades** clara entre camadas
+- ✅ **Flexibilidade** para trocar tecnologias e provedores externos
+- ✅ **Testabilidade** isolada de cada componente
+- ✅ **Manutenibilidade** com código limpo e bem organizado
+- ✅ **Escalabilidade** para adicionar novas funcionalidades sem impacto
+
+---
+
 ## Bibliotecas e Integrações de Terceiros
 
-Ainda estamos avaliando o conjunto de bibliotecas e serviços de terceiros que serão utilizados. Entre as opções consideradas:  
+### Tecnologias Implementadas
 
-- **Framework de Interface**: [React](https://react.dev/) para a camada **View**.  
-- **Serviços de Notificação**: e-mail, push ou WhatsApp Business API para comunicação com usuários.  
-- **Serviços de Geolocalização/Mapas**: Google Maps API ou Mapbox para facilitar a logística de coleta.  
-- **ODM (Object Document Mapper)**: como **Beanie** (baseado em Pydantic e Motor) para abstração da persistência de dados no **MongoDB**.  
+#### **Frontend (Cliente)**
+- **Framework de Interface**: [React](https://react.dev/) 19.1.1 com TypeScript 5.9.3 para a camada **View**
+- **UI Library**: Material-UI (MUI) 7.3.4 para componentes visuais consistentes e responsivos
+- **Roteamento**: React Router DOM 7.9.4 para navegação entre páginas
+- **HTTP Client**: Axios 1.12.2 para comunicação com a API backend
+- **Mapas**: Leaflet 1.9.4 + React Leaflet 5.0.0 para visualização geoespacial e pontos de coleta
+- **Gerenciamento de Datas**: date-fns 4.1.0 + MUI Date Pickers 8.14.1 para manipulação de datas e calendários
+- **Build Tool**: Vite 7.1.7 para desenvolvimento rápido e bundling otimizado
 
-A definição final será registrada na documentação assim que consolidada pela equipe.
+#### **Backend (API)**
+- **Framework**: FastAPI 0.115.0 para criação de APIs RESTful assíncronas
+- **Servidor ASGI**: Uvicorn 0.30.6 com suporte a websockets
+- **Validação**: Pydantic 2.11.4 + Pydantic Settings 2.6.1 para schemas e validação de dados
+- **Banco de Dados**: Motor 3.6.0 (driver assíncrono para MongoDB) + PyMongo 4.x
+- **Autenticação**: PyJWT 2.9.0 + python-jose 3.3.0 para tokens JWT
+- **Segurança de Senhas**: Passlib 1.7.4 + Bcrypt 3.2.2 para hashing SHA256
+- **Timezone**: pytz 2024.1 para gerenciamento de fusos horários (America/Sao_Paulo)
+- **Configuração**: python-dotenv 1.0.0 para variáveis de ambiente
+
+#### **Testes**
+- **Framework**: Pytest 8.3.4 para testes unitários e de integração
+- **Async**: pytest-asyncio 0.24.0 para suporte a testes assíncronos
+- **Mocking**: pytest-mock 3.14.0 para simulação de dependências
+
+#### **Infraestrutura**
+- **Containerização**: Docker + Docker Compose para ambiente isolado
+- **Banco de Dados**: MongoDB 7.0 (local via Docker) + MongoDB Atlas (cloud opcional via flag `USE_ATLAS`)
+- **Versionamento**: Git + GitHub para controle de versão
+
+### Integrações Planejadas (Não Implementadas)
+
+As seguintes integrações foram consideradas no planejamento inicial mas ainda **não foram implementadas**:
+
+#### **Notificações Multi-Canal**
+- **E-mail**: SendGrid ou AWS SES para envio de e-mails transacionais
+- **Push Notifications**: Firebase Cloud Messaging para notificações mobile/web
+- **WhatsApp**: Twilio ou WhatsApp Business API para comunicação via WhatsApp
+- **Status**: Adapter Pattern já foi projetado no Módulo de Comunicação, aguardando implementação
+
+#### **ODM Avançado**
+- **Beanie**: ODM baseado em Pydantic e Motor para abstração mais elegante do MongoDB
+- **Status**: Atualmente usando Motor diretamente com Pydantic models, migração futura facilitada pelo Repository Pattern
+
+#### **Chat em Tempo Real**
+- **WebSockets**: Implementação de chat bidirecional via FastAPI WebSockets
+- **Status**: Planejado no Módulo de Comunicação, aguardando implementação
 
 # Detalhamento dos Módulos
 
@@ -943,7 +1034,7 @@ flowchart TD
 O Módulo de Comunicação e Notificações é responsável por centralizar a troca de mensagens e o envio de alertas no ReciclaAI. Ele garante a comunicação em tempo real entre usuários e a entrega de notificações automáticas geradas por outros módulos.  
 
 
-## Funcionalidades Principais  
+### Funcionalidades Principais  
 - **Chat em Tempo Real:** Troca de mensagens instantâneas entre produtores, coletores e receptores, com histórico armazenado.  
 - **Notificações do Sistema:** Envio de mensagens via push, e-mail e WhatsApp (Adapter Pattern para troca de provedores).  
 - **Preferências de Notificação:** Usuários configuram quais canais e tipos de alertas desejam receber.  
@@ -1079,9 +1170,9 @@ classDiagram
 ```
 ---
 
-## Descrição do Diagrama e Padrões Utilizados  
+#### Descrição do Diagrama e Padrões Utilizados  
 
-### Entidades  
+##### Entidades  
 **Message:** Entidade de domínio que representa uma mensagem de chat entre usuários.  
 Armazena remetente, destinatário, conteúdo, data/hora e status de leitura, permitindo histórico de conversas.  
 
@@ -1089,36 +1180,35 @@ Armazena remetente, destinatário, conteúdo, data/hora e status de leitura, per
 Inclui tipo (alerta, informativa, crítica), canal de envio (push, e-mail, WhatsApp), conteúdo e status de entrega.  
 
 
-### DTOs  
+##### DTOs  
 **MessageCreateDTO, MessageResponseDTO, NotificationCreateDTO, NotificationResponseDTO**  
 Isolam o domínio da camada externa, garantindo validação de entrada/saída e facilitando o versionamento da API.  
 
 
-### Adapters (Adapter Pattern)  
+##### Adapters (Adapter Pattern)  
 - **NotificationAdapter:** Interface que padroniza o envio de notificações.  
 - **EmailNotificationAdapter, PushNotificationAdapter, WhatsAppNotificationAdapter:**  
   Implementações específicas que permitem trocar provedores externos sem alterar a lógica de negócio.  
 
 
-### Factory (Factory/Builder Pattern)  
+##### Factory (Factory/Builder Pattern)  
 - **NotificationFactory:** Identifica o canal configurado pelo usuário e retorna o adapter apropriado, evitando condicionais espalhadas na lógica de serviço.  
 - **NotificationBuilder:** Padroniza a criação de notificações com dados consistentes.  
 
 
-### Repositories (Repository Pattern)  
+##### Repositories (Repository Pattern)  
 - **MessageRepository:** Abstrai a persistência das mensagens de chat.  
 - **NotificationRepository:** Abstrai a persistência e rastreamento das notificações enviadas.  
 
 
-### Services  
+##### Services  
 - **ChatService:** Orquestra criação de salas de chat, envio de mensagens e consulta de histórico.  
 - **NotificationService:** Orquestra envio de notificações, consulta preferências do usuário, seleciona o adapter correto e registra o envio.  
 
 
-### Controllers  
+##### Controllers  
 - **ChatController:** Expõe endpoints REST/WebSocket para envio e listagem de mensagens.  
 - **NotificationController:** Expõe endpoints para envio, listagem e marcação de notificações como lidas.  
-
 ---
 
 ### Funcionalidade: Enviar Notificação (Sistema)
