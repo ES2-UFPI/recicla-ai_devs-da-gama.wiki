@@ -10,6 +10,7 @@
 | 20/10/2025 | 0.1.1 | Sprint 1: Adição de Issues | [Gabriel Lopes](https://github.com/G4brielLB) |
 | 27/10/2025 | 0.1.2 | Sprint 1: Review & Retrospective | [Gabriel Lopes](https://github.com/G4brielLB) |
 | 05/11/2025 | 0.2.0 | Sprint 2: Planejamento | [José Victor](https://github.com/vickminari) |
+| 20/11/2025 | 0.2.1 | Sprint 2: Adição de Issues | [José Victor](https://github.com/vickminari) |
 
 ---
 
@@ -136,7 +137,7 @@
 |-----------|-------|
 | Data de Início | 06/10/2025 |
 | Data de Término | 20/10/2025 |
-| Total de Pontos | 156 |
+| Total de Pontos | 172 |
 | Duração | 14 dias |
 | Líder | [José Victor](https://github.com/vickminari) |
 
@@ -151,6 +152,8 @@
 
 ## História Planejada do Sprint
 
+### Planejamento Inicial
+
 | Backlog Item | Atividade | Issues | Pontos | Finalizada |
 |--------------|-----------|--------|--------|------------|
 | [Cadastro/Login de Usuários](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/20) | Refatorar Usuário com Factory Method | [#118](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/118) | 21 |  |
@@ -164,6 +167,12 @@
 | [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Visualizar Recompensas | [#137](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/137) [#138](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/138) [#139](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/139) [#140](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/140) [#141](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/141) [#142](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/142) | 22 |  |
 | [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Resgatar Recompensas | [#143](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/143) [#151](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/151) [#177](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/177) [#178](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/178) [#179](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/179) | 16 |  |
 | [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Realizar Deploy do Projeto | [#144](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/144) [#145](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/145) [#146](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/146) [#147](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/147) | 15 |  |
+
+### Tarefas adicionadas durante a Sprint
+| Backlog Item | Atividade | Issues | Pontos | Finalizada |
+|--------------|-----------|--------|--------|------------|
+| [Relatórios ESG](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/4) | Implementar os Relatórios de ESG para Produtor | [#187](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/187) [#189](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/189) [#190](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/190) | 8 |  |
+| [Relatórios ESG](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/4) | Implementar os Relatórios de ESG para Receptor | [#188](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/188) [#191](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/191) [#192](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/192) | 8 |  |
 
 ## Avaliação do Desempenho
 
