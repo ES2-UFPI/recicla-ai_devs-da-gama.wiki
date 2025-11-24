@@ -11,6 +11,7 @@
 | 27/10/2025 | 0.1.2 | Sprint 1: Review & Retrospective | [Gabriel Lopes](https://github.com/G4brielLB) |
 | 05/11/2025 | 0.2.0 | Sprint 2: Planejamento | [José Victor](https://github.com/vickminari) |
 | 20/11/2025 | 0.2.1 | Sprint 2: Adição de Issues | [José Victor](https://github.com/vickminari) |
+| 24/11/2025 | 0.2.2 | Sprint 2: Review & Retrospective | [José Victor](https://github.com/vickminari) |
 
 ---
 
@@ -166,13 +167,13 @@
 | [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Sistema de Pontos | [#134](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/134) [#135](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/135) | 5 | ✅ |
 | [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Visualizar Recompensas | [#137](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/137) [#138](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/138) [#139](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/139) [#140](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/140) [#141](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/141) [#142](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/142) | 22 | ✅ |
 | [Interface Gamificada](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/12) | Implementar Resgatar Recompensas | [#143](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/143) [#151](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/151) [#177](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/177) [#178](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/178) [#179](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/179) | 16 | ✅ |
-| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Realizar Deploy do Projeto | [#144](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/144) [#145](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/145) [#146](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/146) [#147](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/147) | 15 |  |
+| [Estrutura do Projeto](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/39) | Realizar Deploy do Projeto | [#144](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/144) [#145](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/145) [#146](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/146) [#147](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/147) | 15 | ✅ |
 
 ### Tarefas adicionadas durante a Sprint
 | Backlog Item | Atividade | Issues | Pontos | Finalizada |
 |--------------|-----------|--------|--------|------------|
-| [Relatórios ESG](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/4) | Implementar os Relatórios de ESG para Produtor | [#187](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/187) [#189](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/189) [#190](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/190) | 8 |  |
-| [Relatórios ESG](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/4) | Implementar os Relatórios de ESG para Receptor | [#188](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/188) [#191](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/191) [#192](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/192) | 8 |  |
+| [Relatórios ESG](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/4) | Implementar os Relatórios de ESG para Produtor | [#187](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/187) [#189](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/189) [#190](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/190) | 8 | ✅ |
+| [Relatórios ESG](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/4) | Implementar os Relatórios de ESG para Receptor | [#188](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/188) [#191](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/191) [#192](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/192) | 8 | ✅ |
 
 ## Avaliação do Desempenho
 
@@ -194,15 +195,42 @@
 ## Sprint Review
 
 ### Planejado
-* [Item planejado]
+* Refatorar Usuário com Factory Method
+* Resolver incoerências temporais (timezone)
+* Criação do Inventário do Coletor
+* Coleta Parcial ou Integral
+* Implementar Visualizar Receptoras [Coletor]
+* Implementar Entrega da Coleta
+* Implementar Sistema de Rankings
+* Implementar Sistema de Pontos
+* Implementar Visualizar Recompensas
+* Implementar Resgatar Recompensas
+* Realizar Deploy do Projeto
+* Implementar os Relatórios de ESG para Produtor
+* Implementar os Relatórios de ESG para Receptor
 
 ### Implementado
-* [Item implementado]
+* Refatoração do módulo de Usuário com Factory Method implementada com sucesso
+* Incoerências temporais (timezone) resolvidas no sistema de agendamento
+* Inventário do Coletor criado e funcional
+* Sistema de Coleta Parcial ou Integral implementado
+* Funcionalidade de Visualizar Receptoras [Coletor] implementada
+* Sistema de Entrega da Coleta implementado completamente
+* Sistema de Rankings funcional
+* Sistema de Pontos implementado e integrado
+* Visualização de Recompensas implementada
+* Sistema de Resgatar Recompensas implementado
+* Deploy do Projeto realizado com sucesso
+* Relatórios de ESG para Produtor implementados
+* Relatórios de ESG para Receptor implementados
 
 ## Sprint Retrospective
 
-### Problemas
-* [Problema identificado]
+### Problemas Identificados
+* **Comunicação entre membros da equipe**: Houve poucos momentos em que a comunicação entre os membros da equipe não foi tão eficaz quanto poderia ser, levando a mal-entendidos sobre requisitos.
+* **Documentação do Backend às vezes estava desatualizada**: O Frontend enfrentou dificuldades devido a isso, o que dificultou a integração entre as equipes.
 
-### Ações
-* [Ação de melhoria]
+### Ações de Melhoria
+* **Estabelecer padrão de documentação**: Criar e seguir um padrão de documentação da API, com atualização obrigatória sempre que houver mudanças nos endpoints ou schemas.
+* **Melhorar canais de comunicação**: Implementar reuniões de sincronização entre Backend e Frontend sempre que houver mudanças significativas nos requisitos ou na arquitetura.
+* **Validação de requisitos**: Antes de iniciar a implementação, realizar uma validação conjunta dos requisitos com todos os membros envolvidos para evitar mal-entendidos.
