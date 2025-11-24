@@ -186,7 +186,7 @@
 ## Atividades de Iteração realizada pelos Membros
 | Membro | Atividade |
 |--------|-----------|
-| [Gabriel Lopes](https://github.com/G4brielLB) | [Issue] |
+| [Gabriel Lopes](https://github.com/G4brielLB) | [#128](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/128) |
 | [José Victor](https://github.com/vickminari) | [#141](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/141) |
 | [Pedro Emanuel](https://github.com/PedroEmanuelMoreiraCarvalho) | [#149](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/149) |
 | [Thalys Yago](https://github.com/ThalysYago) | [#149](https://github.com/ES2-UFPI/recicla-ai_devs-da-gama/issues/149) |
