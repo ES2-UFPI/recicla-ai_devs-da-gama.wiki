@@ -129,11 +129,11 @@ O ReciclaAI implementa diversos **padrões de projeto** consolidados para garant
 - **Justificativa**: Garante auditoria completa do ciclo de vida dos resíduos sem acoplamento direto entre componentes, permitindo rastreabilidade transparente
 
 ### 6. Adapter Pattern
-- **Onde**: Integrações externas no **Módulo de Logística** e **Módulo de Comunicação**
+- **Onde**: **Módulo de Gerenciamento de Dados** (Resíduos) e **Módulo de Mapas** (LocalizarReceptora)
 - **Classes**: 
-  - `NotificationAdapter` (interface) com implementações `EmailNotificationAdapter`, `PushNotificationAdapter`, `WhatsAppNotificationAdapter`
-  - `MapAdapter` (interface) para diferentes provedores de mapas
-- **Justificativa**: Permite trocar provedores externos (ex: SendGrid → AWS SES, Google Maps → Mapbox) sem alterar a lógica de negócio
+  - `ResiduosPort` (interface) — `HttpResiduosAdapter`, `MockResiduosAdapter`
+  - `MapAdapter` (interface) para diferentes provedores de mapas — Leaflet (`map.adapter.ts`)
+- **Justificativa**:  Permite trocar provedores externos (API → Mock, Leaflet → Google Maps/Mapbox) sem alterar a lógica de negócio, facilitando testes e manutenção.
 
 ### 7. DTO (Data Transfer Object) Pattern
 - **Onde**: Camada de comunicação em **todos os módulos**
